@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { Lora, Nunito_Sans } from "next/font/google";
+import Header from "@/components/Header/Header";
+import "./globals.css";
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Le coin de Madame de",
+    template: "%s · Le coin de Madame de",
+  },
+  description: "Créations cousues main, mercerie et ateliers de couture au bord de la mer.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="fr" className={`${lora.variable} ${nunitoSans.variable}`}>
+      <body>
+        <Header />
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -1,38 +1,8 @@
-/* =========================================================
-   Le coin de Madame de — palette relevée sur le logo
-   ========================================================= */
-:root {
-  --ardoise: #1F5C5C;      /* Titres, textes, boutons */
-  --sarcelle: #33777A;     /* Liens, accroches, survols */
-  --cadet: #549CA3;        /* Illustrations, motifs, fil brodé */
-  --poudre: #ACD4D4;       /* Fonds de sections */
-  --bois: #E2C194;         /* Accents chauds, filets */
-  --ble: #E7D1B3;          /* Cartes produits, encarts */
-  --blanc: #F7F8F2;        /* Fond principal */
-
-  --font-serif: "Lora", Georgia, "Times New Roman", serif;
-  --font-sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-
+/* ---------- Bandeau ---------- */
+.header {
   --header-h: 96px;
   --header-h-scrolled: 72px;
-  --ease: cubic-bezier(.22, .61, .36, 1);
-}
 
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--blanc);
-  color: var(--ardoise);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-body.no-scroll { overflow: hidden; }
-
-a { color: inherit; text-decoration: none; }
-
-/* ---------- Bandeau ---------- */
-.site-header {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -41,9 +11,9 @@ a { color: inherit; text-decoration: none; }
   -webkit-backdrop-filter: saturate(1.2) blur(8px);
   transition: box-shadow .3s var(--ease);
 }
-.site-header.is-scrolled { box-shadow: 0 6px 20px -14px rgba(31, 92, 92, .45); }
+.scrolled { box-shadow: 0 6px 20px -14px rgba(31, 92, 92, .45); }
 
-.nav-wrap {
+.wrap {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 32px;
@@ -53,7 +23,7 @@ a { color: inherit; text-decoration: none; }
   gap: 32px;
   transition: height .3s var(--ease);
 }
-.is-scrolled .nav-wrap { height: var(--header-h-scrolled); }
+.scrolled .wrap { height: var(--header-h-scrolled); }
 
 /* Ligne de piqûre (fil couture) */
 .seam {
@@ -71,51 +41,53 @@ a { color: inherit; text-decoration: none; }
   gap: 14px;
   flex-shrink: 0;
 }
-.brand__logo {
+.logo {
   width: 72px;
   height: 72px;
   border-radius: 50%;
   transition: width .3s var(--ease), height .3s var(--ease), transform .5s var(--ease);
 }
-.is-scrolled .brand__logo { width: 54px; height: 54px; }
-.brand:hover .brand__logo { transform: rotate(-6deg); }
+.scrolled .logo { width: 54px; height: 54px; }
+.brand:hover .logo { transform: rotate(-6deg); }
 
-.brand__text { display: flex; flex-direction: column; line-height: 1; }
-.brand__small {
-  font-family: var(--font-serif);
+.brandText { display: flex; flex-direction: column; line-height: 1; }
+.brandSmall {
+  font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
+  font-weight: 500;
   font-size: .95rem;
   color: var(--sarcelle);
   margin-bottom: 2px;
 }
-.brand__name {
-  font-family: var(--font-serif);
+.brandName {
+  font-family: var(--font-serif), Georgia, serif;
   font-weight: 700;
   font-size: 1.6rem;
   letter-spacing: -.01em;
 }
 
 /* ---------- Liens ---------- */
-.main-nav { margin-left: auto; }
-.main-nav__list {
+.nav { margin-left: auto; }
+.navList {
   display: flex;
   gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.main-nav a {
+.nav a {
   position: relative;
   display: block;
   padding: 10px 14px;
   font-weight: 600;
   font-size: .98rem;
   letter-spacing: .01em;
+  white-space: nowrap;
   border-radius: 8px;
   transition: color .2s var(--ease);
 }
 /* Soulignement façon point de couture qui se « coud » au survol */
-.main-nav a::after {
+.nav a::after {
   content: "";
   position: absolute;
   left: 14px;
@@ -128,12 +100,13 @@ a { color: inherit; text-decoration: none; }
   clip-path: inset(0 100% 0 0);
   transition: clip-path .35s var(--ease);
 }
-.main-nav a:hover { color: var(--sarcelle); }
-.main-nav a:hover::after,
-.main-nav a[aria-current="page"]::after { clip-path: inset(0 0 0 0); }
-.main-nav a[aria-current="page"] { color: var(--sarcelle); }
-.main-nav a:focus-visible,
-.icon-btn:focus-visible,
+.nav a:hover { color: var(--sarcelle); }
+.nav a:hover::after,
+.nav a[aria-current="page"]::after { clip-path: inset(0 0 0 0); }
+.nav a[aria-current="page"] { color: var(--sarcelle); }
+
+.nav a:focus-visible,
+.iconBtn:focus-visible,
 .burger:focus-visible,
 .brand:focus-visible {
   outline: 2px solid var(--sarcelle);
@@ -141,8 +114,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- Actions ---------- */
-.nav-actions { display: flex; align-items: center; gap: 6px; }
-.icon-btn {
+.actions { display: flex; align-items: center; gap: 6px; }
+.iconBtn {
   position: relative;
   display: grid;
   place-items: center;
@@ -151,8 +124,8 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50%;
   transition: background-color .2s var(--ease), color .2s var(--ease);
 }
-.icon-btn:hover { background: var(--poudre); color: var(--ardoise); }
-.icon-btn svg {
+.iconBtn:hover { background: var(--poudre); color: var(--ardoise); }
+.iconBtn svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -161,7 +134,7 @@ a { color: inherit; text-decoration: none; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.cart-count {
+.cartCount {
   position: absolute;
   top: 4px;
   right: 2px;
@@ -202,21 +175,22 @@ a { color: inherit; text-decoration: none; }
 .burger span:nth-child(1) { top: 14px; }
 .burger span:nth-child(2) { top: 20px; }
 .burger span:nth-child(3) { top: 26px; }
-.menu-open .burger span:nth-child(1) { top: 20px; transform: rotate(45deg); }
-.menu-open .burger span:nth-child(2) { opacity: 0; }
-.menu-open .burger span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+.menuOpen .burger span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+.menuOpen .burger span:nth-child(2) { opacity: 0; }
+.menuOpen .burger span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
 
-@media (max-width: 960px) {
-  :root { --header-h: 76px; --header-h-scrolled: 64px; }
-  .nav-wrap { padding: 0 16px; gap: 12px; }
-  .brand__logo { width: 56px; height: 56px; }
-  .is-scrolled .brand__logo { width: 46px; height: 46px; }
-  .brand__name { font-size: 1.3rem; }
-  .brand__small { font-size: .85rem; }
-  .nav-actions { margin-left: auto; }
+/* Passage au menu burger — garder en phase avec DESKTOP_QUERY dans Header.tsx */
+@media (max-width: 1080px) {
+  .header { --header-h: 76px; --header-h-scrolled: 64px; }
+  .wrap { padding: 0 16px; gap: 12px; }
+  .logo { width: 56px; height: 56px; }
+  .scrolled .logo { width: 46px; height: 46px; }
+  .brandName { font-size: 1.3rem; }
+  .brandSmall { font-size: .85rem; }
+  .actions { margin-left: auto; }
   .burger { display: block; }
 
-  .main-nav {
+  .nav {
     /* absolu (pas fixed) : le backdrop-filter du bandeau capterait un élément fixed */
     position: absolute;
     top: 100%;
@@ -233,43 +207,28 @@ a { color: inherit; text-decoration: none; }
     transform: translateY(-8px);
     transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
   }
-  .is-scrolled .main-nav { height: calc(100dvh - var(--header-h-scrolled) - 2px); }
-  .menu-open .main-nav {
+  .scrolled .nav { height: calc(100dvh - var(--header-h-scrolled) - 2px); }
+  .menuOpen .nav {
     opacity: 1;
     visibility: visible;
     transform: none;
     transition: opacity .25s var(--ease), transform .25s var(--ease);
   }
-  .main-nav__list { flex-direction: column; gap: 0; }
-  .main-nav li + li {
+  .navList { flex-direction: column; gap: 0; }
+  .navList li + li {
     background-image: linear-gradient(to right, var(--ble) 0 8px, transparent 8px 13px);
     background-size: 13px 1.5px;
     background-repeat: repeat-x;
   }
-  .main-nav a {
+  .nav a {
     padding: 18px 4px;
-    font-family: var(--font-serif);
+    font-family: var(--font-serif), Georgia, serif;
     font-size: 1.45rem;
     font-weight: 600;
   }
-  .main-nav a::after { display: none; }
+  .nav a::after { display: none; }
 }
 
 @media (max-width: 340px) {
-  .brand__text { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; }
-}
-
-/* ---------- Provisoire ---------- */
-.placeholder {
-  min-height: 160vh;
-  padding: 80px 32px;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--sarcelle);
-  background: linear-gradient(var(--blanc), var(--poudre));
+  .brandText { display: none; }
 }

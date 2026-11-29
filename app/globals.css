@@ -1,0 +1,34 @@
+/* =========================================================
+   Le coin de Madame de — palette relevée sur le logo
+   ========================================================= */
+:root {
+  --ardoise: #1F5C5C;      /* Titres, textes, boutons */
+  --sarcelle: #33777A;     /* Liens, accroches, survols */
+  --cadet: #549CA3;        /* Illustrations, motifs, fil brodé */
+  --poudre: #ACD4D4;       /* Fonds de sections */
+  --bois: #E2C194;         /* Accents chauds, filets */
+  --ble: #E7D1B3;          /* Cartes produits, encarts */
+  --blanc: #F7F8F2;        /* Fond principal */
+
+  /* --font-serif (Lora) et --font-sans (Nunito Sans) viennent de next/font dans app/layout.tsx */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--ardoise);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Posé par le Header quand le menu mobile est ouvert */
+body.no-scroll { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

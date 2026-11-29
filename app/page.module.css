@@ -1,10 +1,10 @@
-/* Provisoire : de la hauteur pour tester le bandeau collant */
+/* Provisoire : la section suivante (même bleu poudre que le bord cranté du hero) */
 .placeholder {
-  min-height: 160vh;
+  min-height: 60vh;
   padding: 80px 32px;
   text-align: center;
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
-  color: var(--sarcelle);
-  background: linear-gradient(var(--blanc), var(--poudre));
+  color: var(--ardoise);
+  background: var(--poudre);
 }

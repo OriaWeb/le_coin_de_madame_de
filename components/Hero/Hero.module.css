@@ -1,0 +1,331 @@
+/* =========================================================
+   Hero « Sur sa table de travail »
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* grain de lin très léger */
+  background-color: var(--blanc);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .36 0 0 0 0 .36 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  padding-bottom: 14px; /* place pour le bord cranté */
+}
+
+/* Bord cranté façon ciseaux cranteurs, vers la section suivante */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--poudre) 50%) 0 0 / 14px 14px repeat-x,
+    linear-gradient(225deg, transparent 50%, var(--poudre) 50%) 0 0 / 14px 14px repeat-x;
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px 32px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+}
+
+/* ---------- Texte ---------- */
+.text { max-width: 520px; }
+
+.hello {
+  margin: 0 0 14px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--sarcelle);
+}
+.hello span { color: var(--cadet); }
+
+.title {
+  margin: 0 0 20px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sarcelle);
+}
+
+.lead {
+  margin: 0 0 32px;
+  max-width: 34ch;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+/* Bouton « cousu » : une piqûre en pointillés à l'intérieur */
+.btn {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background: var(--ardoise);
+  color: var(--blanc);
+  font-weight: 700;
+  outline: 1.5px dashed rgba(247, 248, 242, .5);
+  outline-offset: -6px;
+  transition: background-color .2s var(--ease), transform .2s var(--ease);
+}
+.btn:hover { background: var(--sarcelle); transform: translateY(-2px); }
+.btn:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 3px; }
+
+.softLink {
+  font-weight: 600;
+  color: var(--sarcelle);
+  background-image: linear-gradient(to right, var(--bois) 0 5px, transparent 5px 9px);
+  background-size: 9px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  padding-bottom: 4px;
+}
+.softLink span { display: inline-block; transition: transform .2s var(--ease); }
+.softLink:hover span { transform: translateX(4px); }
+.softLink:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- La table ---------- */
+.table {
+  position: relative;
+  height: 560px;
+}
+
+/* Fil en pointillés qui se coud au chargement */
+.thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.threadLine {
+  fill: none;
+  stroke: var(--cadet);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.threadReveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 24;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sew 2.4s .6s var(--ease) forwards;
+}
+@keyframes sew { to { stroke-dashoffset: 0; } }
+
+/* Polaroïds */
+.polaroid {
+  position: absolute;
+  margin: 0;
+  width: var(--w);
+  padding: 10px 10px 0;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(31, 92, 92, .12), 0 12px 28px -12px rgba(31, 92, 92, .35);
+  transform: rotate(var(--r));
+  animation: drop .7s var(--ease) both;
+  animation-delay: var(--d);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.polaroid:hover {
+  z-index: 5;
+  transform: rotate(0deg) translateY(-6px) scale(1.03);
+  box-shadow: 0 2px 4px rgba(31, 92, 92, .12), 0 22px 40px -14px rgba(31, 92, 92, .4);
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-24px) rotate(calc(var(--r) * 2.5)); }
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--ble);
+}
+.photo img { object-fit: cover; }
+
+.polaroid figcaption {
+  padding: 9px 2px 12px;
+  text-align: center;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--sarcelle);
+}
+
+/* Masking tape aux bords déchirés */
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%) rotate(var(--tr, -4deg));
+  background: rgba(231, 209, 179, .82);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 12%, 96% 0, 100% 10%, 100% 92%, 96% 100%, 92% 88%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 90%);
+  z-index: 1;
+}
+
+.p1 { --w: 250px; --r: -6deg; --d: .05s; top: 30px; left: 2%; }
+.p2 { --w: 205px; --r: 5deg; --d: .2s; --tr: 6deg; top: 0; left: 54%; }
+.p2 .tape { background: rgba(172, 212, 212, .8); }
+.p3 { --w: 200px; --r: 3deg; --d: .35s; --tr: -8deg; top: 318px; left: 29%; }
+.p4 { --w: 195px; --r: -4deg; --d: .5s; top: 262px; left: 64%; }
+.p4 .tape { background: rgba(172, 212, 212, .8); }
+
+/* ---------- Gribouillis ---------- */
+.doodle {
+  position: absolute;
+  pointer-events: none;
+  animation: fadeIn .6s 2.4s both;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+.doodle svg, svg.doodle { overflow: visible; }
+
+.star {
+  width: 30px;
+  top: 214px;
+  left: 50%;
+  fill: none;
+  stroke: var(--bois);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transform: rotate(12deg);
+}
+
+.byMe {
+  top: 2px;
+  left: 30%;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  transform: rotate(-4deg);
+}
+.byMe span {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--sarcelle);
+  white-space: nowrap;
+}
+.byMe svg {
+  width: 52px;
+  margin-top: 10px;
+  fill: none;
+  stroke: var(--sarcelle);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scaleX(-1) rotate(30deg);
+  transform-origin: center;
+}
+
+.heart {
+  width: 46px;
+  top: 214px;
+  left: 88%;
+  fill: none;
+  stroke: var(--cadet);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transform: rotate(-8deg);
+}
+
+/* ---------- Étiquette kraft « prochain marché » ---------- */
+.tag {
+  position: absolute;
+  left: -2%;
+  bottom: 28px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 196px;
+  padding: 16px 16px 14px 30px;
+  background: var(--ble);
+  color: var(--ardoise);
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+  filter: drop-shadow(0 6px 10px rgba(31, 92, 92, .2));
+  transform: rotate(-8deg);
+  transform-origin: 0 50%;
+  animation: fadeIn .6s 1.2s both;
+  transition: transform .4s var(--ease);
+}
+.tag:hover { transform: rotate(-3deg); }
+.tag:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 4px; }
+.tagHole {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--blanc);
+  box-shadow: inset 0 0 0 1.5px var(--bois);
+}
+.string { display: none; }
+.tagSmall {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: .85rem;
+  color: var(--sarcelle);
+}
+.tagDay { font-weight: 700; font-size: .95rem; white-space: nowrap; }
+.tagName { font-size: .85rem; line-height: 1.3; }
+
+/* ---------- Tablette ---------- */
+@media (max-width: 1080px) {
+  .inner { gap: 24px; padding-inline: 24px; }
+  .p1 { --w: 210px; }
+  .p2 { --w: 180px; left: 52%; }
+  .p3 { --w: 175px; top: 300px; left: 30%; }
+  .p4 { --w: 170px; top: 250px; left: 60%; }
+  .heart { left: 84%; top: 200px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 1fr;
+    padding: 36px 16px 48px;
+    gap: 28px;
+  }
+  .lead { margin-bottom: 26px; }
+  .table { height: 545px; }
+  .p1 { --w: 46vw; top: 18px; left: 0; }
+  .p2 { --w: 40vw; top: 0; left: auto; right: 0; }
+  .p3 { --w: 40vw; top: 238px; left: 4%; }
+  .p4 { --w: 42vw; top: 210px; left: auto; right: 2%; }
+  .byMe, .heart { display: none; }
+  .star { top: 200px; left: 46%; }
+  .tag { left: 50%; bottom: 4px; transform: translateX(-50%) rotate(-4deg); transform-origin: 50% 50%; }
+  .tag:hover { transform: translateX(-50%) rotate(-1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .threadReveal { animation: none; stroke-dashoffset: 0; }
+  .polaroid, .doodle, .tag { animation: none; }
+}

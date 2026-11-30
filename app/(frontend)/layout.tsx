@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Lora, Nunito_Sans } from "next/font/google";
 import Header from "@/components/Header/Header";
+import AdminBar from "@/components/AdminBar/AdminBar";
 import "./globals.css";
 
 const lora = Lora({
@@ -18,6 +19,9 @@ const nunitoSans = Nunito_Sans({
   display: "swap",
 });
 
+// Pages rendues à chaque visite : ce que la créatrice publie dans l'atelier apparaît tout de suite
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: "Le coin de Madame de",
@@ -32,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <Header />
         {children}
+        <AdminBar />
       </body>
     </html>
   );

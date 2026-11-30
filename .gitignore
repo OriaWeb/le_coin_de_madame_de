@@ -15,3 +15,8 @@ next-env.d.ts
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Payload : modèle d'environnement versionné, base et photos envoyées non versionnées
+!.env.example
+/data/*.db*
+/media/

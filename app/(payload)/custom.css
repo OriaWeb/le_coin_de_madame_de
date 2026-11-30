@@ -1,0 +1,230 @@
+/* =========================================================
+   « Mon atelier » : l'admin Payload aux couleurs du site
+   Deux thèmes, pensés pour de longues sessions sans fatiguer les yeux :
+   - clair « lin » : fond lin chaud, aucun blanc pur, contraste doux ;
+   - sombre « atelier de nuit » : anthracite à peine vert d’eau, textes crème.
+   Payload choisit selon le réglage du téléphone / ordinateur (automatique),
+   ou selon le choix fait dans « Mon compte → Thème ».
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap");
+
+:root {
+  --ardoise: #1f5c5c;
+  --sarcelle: #33777a;
+  --cadet: #549ca3;
+  --poudre: #acd4d4;
+  --bois: #e2c194;
+  --ble: #e7d1b3;
+  --blanc: #f7f8f2;
+
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --style-radius-s: 6px;
+  --style-radius-m: 10px;
+  --style-radius-l: 16px;
+}
+
+/* ---------- Thème clair « lin » ---------- */
+html[data-theme="light"] {
+  /* 0 = cartes et champs (crème, pas blanc pur) → 1000 = le plus foncé */
+  --theme-elevation-0: #fbfaf6;
+  --theme-elevation-50: #f1ede4;
+  --theme-elevation-100: #e9e4d9;
+  --theme-elevation-150: #e0dbcf;
+  --theme-elevation-200: #d0d3c9;
+  --theme-elevation-250: #bfc9c2;
+  --theme-elevation-300: #a9bdb8;
+  --theme-elevation-400: #86a6a4;
+  --theme-elevation-500: #668b8a;
+  --theme-elevation-600: #4d7474;
+  --theme-elevation-700: #376262;
+  --theme-elevation-800: #275656;
+  --theme-elevation-900: var(--ardoise);
+  --theme-elevation-950: #174848;
+  --theme-elevation-1000: #0f3838;
+
+  --theme-bg: #f1ede4;
+  --theme-input-bg: #fbfaf6;
+  --theme-text: var(--ardoise);
+  --theme-success-500: var(--sarcelle);
+  --theme-success-100: #dae6e2;
+  --theme-success-50: #e8eee9;
+
+  /* Couleurs propres à nos composants */
+  --mdd-nav-bg: #f7f4ee;
+  --mdd-card-bg: #fbfaf6;
+  --mdd-card-text: var(--ardoise);
+  --mdd-card-soft: var(--sarcelle);
+  --mdd-accent-bg: var(--ardoise);
+  --mdd-accent-text: var(--blanc);
+  --mdd-accent-soft: var(--poudre);
+  --mdd-soft-text: var(--sarcelle);
+  --mdd-stitch: var(--cadet);
+  --mdd-shadow: 0 1px 2px rgba(31, 92, 92, .08), 0 10px 24px -16px rgba(31, 92, 92, .3);
+}
+
+/* ---------- Thème sombre « atelier de nuit » ----------
+   Gris anthracite à peine teinté de vert d’eau (peu saturé = reposant),
+   textes crème, accents bleu poudre et bois. */
+html[data-theme="dark"] {
+  --theme-elevation-0: #161e1e;
+  --theme-elevation-50: #1b2424;
+  --theme-elevation-100: #222c2c;
+  --theme-elevation-150: #2a3535;
+  --theme-elevation-200: #333f3f;
+  --theme-elevation-250: #3d4a4a;
+  --theme-elevation-300: #4b5958;
+  --theme-elevation-400: #657473;
+  --theme-elevation-500: #828f8d;
+  --theme-elevation-600: #a0aaa7;
+  --theme-elevation-700: #bcc3bf;
+  --theme-elevation-800: #d3d7d1;
+  --theme-elevation-900: #e3e4dc;
+  --theme-elevation-950: #ebeae2;
+  --theme-elevation-1000: #f1efe7;
+
+  --theme-bg: #1b2424;
+  --theme-input-bg: #161e1e;
+  --theme-text: #e6e2d6;
+  --theme-success-500: #a3cccc;
+  --theme-success-100: #26393a;
+  --theme-success-50: #213030;
+
+  --mdd-nav-bg: #182020;
+  --mdd-card-bg: #243030;
+  --mdd-card-text: #e6e2d6;
+  --mdd-card-soft: #9fc3c1;
+  --mdd-accent-bg: #a3cccc;
+  --mdd-accent-text: #1b2424;
+  --mdd-accent-soft: #2f5f5f;
+  --mdd-soft-text: #9fc3c1;
+  --mdd-stitch: var(--bois);
+  --mdd-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 28px -18px rgba(0, 0, 0, .6);
+}
+html[data-theme="dark"] .nav { border-right-color: rgba(226, 193, 148, .35); }
+
+body {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+h1, h2, h3,
+.doc-header__title,
+.collection-list__header h1,
+.list-header__title {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* Boutons principaux avec piqûre en pointillés, comme sur le site */
+.btn--style-primary {
+  background: var(--mdd-accent-bg);
+  color: var(--mdd-accent-text);
+  border-radius: 999px;
+  outline: 1px dashed color-mix(in srgb, var(--mdd-accent-text) 45%, transparent);
+  outline-offset: -4px;
+}
+.btn--style-primary:hover:not(:disabled) { background: var(--sarcelle); color: var(--blanc); }
+.btn--style-secondary { border-radius: 999px; }
+
+/* Menu de gauche */
+.nav { background: var(--mdd-nav-bg); border-right: 1px dashed var(--bois); }
+.nav-group__toggle { font-family: "Lora", Georgia, serif; font-style: italic; color: var(--mdd-soft-text); }
+
+/* ---------- Logo (page de connexion) ---------- */
+.mdd-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.mdd-logo img { width: 96px; height: 96px; }
+.mdd-logo__text {
+  display: flex;
+  flex-direction: column;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--theme-text);
+}
+.mdd-logo__text small { font-style: italic; font-size: .95rem; font-weight: 500; color: var(--mdd-soft-text); margin-bottom: 4px; }
+.mdd-logo__sub { margin-top: 6px; font-weight: 700; font-size: .9rem; color: var(--mdd-soft-text); }
+
+/* Icône du fil d’Ariane : la case Payload fait 18px, on l’agrandit et on garde le logo rond */
+.step-nav__home { width: 30px; height: 30px; flex-shrink: 0; }
+.step-nav__home > * { width: 100%; height: 100%; }
+.mdd-icon { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; aspect-ratio: 1; border-radius: 50%; }
+
+.mdd-view-site {
+  display: block;
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--mdd-soft-text);
+  text-decoration: none;
+}
+.mdd-view-site:hover { text-decoration: underline dashed; text-underline-offset: 4px; }
+
+/* ---------- Accueil de l'atelier ---------- */
+.mdd-welcome { margin-bottom: 40px; }
+.mdd-welcome__title { margin: 0 0 4px; font-size: 2.2rem; }
+.mdd-welcome__lead { margin: 0 0 24px; font-size: 1.1rem; color: var(--mdd-soft-text); }
+
+.mdd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.mdd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 22px;
+  background: var(--mdd-card-bg);
+  border-radius: 14px;
+  color: var(--mdd-card-text);
+  text-decoration: none;
+  box-shadow: var(--mdd-shadow);
+}
+.mdd-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed var(--mdd-stitch);
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.mdd-card:hover::after { opacity: 1; }
+.mdd-card__emoji { font-size: 1.6rem; line-height: 1; color: var(--mdd-card-soft); }
+.mdd-card__title { font-family: "Lora", Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+.mdd-card__text { font-size: .95rem; color: var(--mdd-card-soft); }
+.mdd-card--primary { background: var(--mdd-accent-bg); color: var(--mdd-accent-text); }
+.mdd-card--primary .mdd-card__emoji,
+.mdd-card--primary .mdd-card__text { color: var(--mdd-accent-soft); }
+.mdd-card--primary::after { border-color: color-mix(in srgb, var(--mdd-accent-text) 50%, transparent); }
+
+.mdd-welcome__site {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--mdd-soft-text);
+  text-decoration: none;
+}
+
+/* Pour la créatrice : on cache les blocs techniques du tableau de bord par défaut */
+.dashboard:has(.mdd-welcome--creatrice) .collections { display: none; }
+
+/* ---------- Titre des tissus dans le formulaire ---------- */
+.mdd-fabric-label { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.mdd-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.mdd-pill--ok { background: var(--poudre); color: var(--ardoise); }
+.mdd-pill--off { background: var(--ble); color: #6b4420; }

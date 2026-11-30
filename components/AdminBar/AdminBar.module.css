@@ -1,0 +1,42 @@
+/* Barre « atelier », flottante en bas de l'écran (seulement pour la créatrice connectée) */
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--ardoise);
+  box-shadow: 0 10px 30px -10px rgba(31, 92, 92, .6);
+  transform: translateX(-50%);
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bar a {
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: var(--blanc);
+  transition: background-color .2s var(--ease);
+}
+.bar a:hover { background: rgba(247, 248, 242, .12); }
+.bar a:focus-visible { outline: 2px solid var(--poudre); outline-offset: 2px; }
+
+.home { font-family: var(--font-serif), Georgia, serif; font-style: italic; color: var(--poudre) !important; }
+.primary {
+  background: var(--blanc);
+  color: var(--ardoise) !important;
+  outline: 1px dashed var(--cadet);
+  outline-offset: -4px;
+}
+.bar a.primary:hover { background: var(--poudre); }
+
+@media (max-width: 560px) {
+  .bar { bottom: 12px; font-size: .82rem; }
+  .bar a { padding: 9px 12px; }
+  .home span { display: none; }
+  .link { display: none; }
+}

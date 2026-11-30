@@ -1,0 +1,35 @@
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 32px 96px;
+}
+
+.previewBanner {
+  margin: 0 0 20px;
+  padding: 10px 16px;
+  border: 1.5px dashed var(--bois);
+  border-radius: 8px;
+  background: var(--ble);
+  font-weight: 600;
+  text-align: center;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: .9rem;
+  color: var(--sarcelle);
+}
+.crumbs a:hover { text-decoration: underline dashed; text-underline-offset: 4px; }
+
+.description {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.description p { margin: 0 0 12px; }
+
+@media (max-width: 760px) {
+  .page { padding: 18px 16px 72px; }
+}

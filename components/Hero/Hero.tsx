@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getNextMarket } from "@/lib/catalog";
 import styles from "./Hero.module.css";
 
 /*
@@ -29,14 +30,10 @@ const PHOTOS = [
   },
 ];
 
-// PROVISOIRE — viendra de l'admin (prochain événement)
-const NEXT_MARKET = {
-  day: "Samedi 5 décembre",
-  name: "Lorem ipsum dolor",
-  href: "/marches",
-};
+export default async function Hero() {
+  // Prochain marché saisi dans l'atelier (étiquette masquée s'il n'y en a pas)
+  const nextMarket = await getNextMarket();
 
-export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.inner}>
@@ -120,15 +117,17 @@ export default function Hero() {
           </svg>
 
           {/* Étiquette kraft du prochain marché */}
-          <Link href={NEXT_MARKET.href} className={styles.tag}>
-            <svg className={styles.string} viewBox="0 0 60 70" aria-hidden="true">
-              <path d="M58 2 C 40 20, 50 40, 22 62" />
-            </svg>
-            <span className={styles.tagHole} aria-hidden="true" />
-            <span className={styles.tagSmall}>On se voit&nbsp;?</span>
-            <span className={styles.tagDay}>{NEXT_MARKET.day}</span>
-            <span className={styles.tagName}>{NEXT_MARKET.name}</span>
-          </Link>
+          {nextMarket && (
+            <Link href="/marches" className={styles.tag}>
+              <svg className={styles.string} viewBox="0 0 60 70" aria-hidden="true">
+                <path d="M58 2 C 40 20, 50 40, 22 62" />
+              </svg>
+              <span className={styles.tagHole} aria-hidden="true" />
+              <span className={styles.tagSmall}>On se voit&nbsp;?</span>
+              <span className={styles.tagDay}>{nextMarket.day}</span>
+              <span className={styles.tagName}>{nextMarket.name}</span>
+            </Link>
+          )}
         </div>
       </div>
     </section>

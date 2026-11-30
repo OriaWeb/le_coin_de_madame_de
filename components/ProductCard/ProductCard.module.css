@@ -68,6 +68,18 @@
   color: var(--sarcelle);
 }
 
+/* Pastilles des tissus disponibles (petits ronds de tissu) */
+.swatches { display: inline-flex; margin-right: 7px; vertical-align: -3px; }
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--ble) center / cover;
+  box-shadow: 0 0 0 1px var(--poudre);
+}
+.swatch + .swatch { margin-left: -5px; }
+
 /* Prix sur une étiquette kraft (même forme que l'étiquette du hero) */
 .price {
   position: relative;
@@ -81,6 +93,7 @@
   clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
   transform: rotate(-3deg);
 }
+.price small { font-size: .72rem; font-weight: 600; }
 .priceHole {
   position: absolute;
   left: 8px;

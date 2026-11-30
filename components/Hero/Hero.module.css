@@ -89,19 +89,6 @@
 .btn:hover { background: var(--sarcelle); transform: translateY(-2px); }
 .btn:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 3px; }
 
-.softLink {
-  font-weight: 600;
-  color: var(--sarcelle);
-  background-image: linear-gradient(to right, var(--bois) 0 5px, transparent 5px 9px);
-  background-size: 9px 2px;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  padding-bottom: 4px;
-}
-.softLink span { display: inline-block; transition: transform .2s var(--ease); }
-.softLink:hover span { transform: translateX(4px); }
-.softLink:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 4px; border-radius: 4px; }
-
 /* ---------- La table ---------- */
 .table {
   position: relative;
@@ -145,13 +132,15 @@
   border-radius: 2px;
   box-shadow: 0 1px 2px rgba(31, 92, 92, .12), 0 12px 28px -12px rgba(31, 92, 92, .35);
   transform: rotate(var(--r));
-  animation: drop .7s var(--ease) both;
+  /* backwards (et non both) : une fois l'animation finie, elle ne bloque plus la transition du survol */
+  animation: drop .7s var(--ease) backwards;
   animation-delay: var(--d);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
+/* Pas de translation au survol : la carte ne « fuit » pas sous le curseur (sinon ça clignote) */
 .polaroid:hover {
   z-index: 5;
-  transform: rotate(0deg) translateY(-6px) scale(1.03);
+  transform: rotate(0deg) scale(1.04);
   box-shadow: 0 2px 4px rgba(31, 92, 92, .12), 0 22px 40px -14px rgba(31, 92, 92, .4);
 }
 @keyframes drop {
@@ -191,8 +180,8 @@
 .p1 { --w: 250px; --r: -6deg; --d: .05s; top: 30px; left: 2%; }
 .p2 { --w: 205px; --r: 5deg; --d: .2s; --tr: 6deg; top: 0; left: 54%; }
 .p2 .tape { background: rgba(172, 212, 212, .8); }
-.p3 { --w: 200px; --r: 3deg; --d: .35s; --tr: -8deg; top: 318px; left: 29%; }
-.p4 { --w: 195px; --r: -4deg; --d: .5s; top: 262px; left: 64%; }
+.p3 { --w: 200px; --r: 3deg; --d: .35s; --tr: -8deg; top: 318px; left: 32%; }
+.p4 { --w: 195px; --r: -4deg; --d: .5s; top: 262px; left: 67%; }
 .p4 .tape { background: rgba(172, 212, 212, .8); }
 
 /* ---------- Gribouillis ---------- */
@@ -301,8 +290,8 @@
   .inner { gap: 24px; padding-inline: 24px; }
   .p1 { --w: 210px; }
   .p2 { --w: 180px; left: 52%; }
-  .p3 { --w: 175px; top: 300px; left: 30%; }
-  .p4 { --w: 170px; top: 250px; left: 60%; }
+  .p3 { --w: 175px; top: 300px; left: 32%; }
+  .p4 { --w: 170px; top: 250px; left: 64%; }
   .heart { left: 84%; top: 200px; }
 }
 

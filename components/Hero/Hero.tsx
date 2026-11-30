@@ -31,7 +31,7 @@ const PHOTOS = [
 
 // PROVISOIRE — viendra de l'admin (prochain événement)
 const NEXT_MARKET = {
-  day: "Samedi 12 décembre",
+  day: "Samedi 5 décembre",
   name: "Lorem ipsum dolor",
   href: "/marches",
 };
@@ -55,9 +55,6 @@ export default function Hero() {
           <div className={styles.ctas}>
             <Link href="/boutique" className={styles.btn}>
               Voir mes créations
-            </Link>
-            <Link href="/contact" className={styles.softLink}>
-              Une idée en tête&nbsp;? Parlons-en <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

@@ -228,3 +228,43 @@ h1, h2, h3,
 }
 .mdd-pill--ok { background: var(--poudre); color: var(--ardoise); }
 .mdd-pill--off { background: var(--ble); color: #6b4420; }
+
+/* ---------- Champ couleur (Personnalisation → Couleurs) ---------- */
+.mdd-color-field { margin-bottom: 24px; }
+.mdd-color-field__row { display: flex; align-items: center; gap: 12px; }
+.mdd-color-field__row input[type="color"] {
+  width: 52px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-input-bg);
+  cursor: pointer;
+}
+.mdd-color-field__row input[type="text"] {
+  width: 120px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-input-bg);
+  color: var(--theme-text);
+  font: inherit;
+  text-transform: uppercase;
+}
+.mdd-color-field__sample { font-family: "Lora", Georgia, serif; font-size: 1.6rem; font-weight: 600; font-style: italic; }
+.mdd-color-field__error { margin: 6px 0 0; color: var(--theme-error-500, #b3261e); font-size: .85rem; }
+
+/* ---------- Aperçu de police (Personnalisation → Polices) ---------- */
+.mdd-font-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 24px;
+  padding: 18px 20px;
+  border: 1.5px dashed var(--bois);
+  border-radius: var(--style-radius-m);
+  background: var(--theme-input-bg);
+}
+.mdd-font-preview__label { font-size: .8rem; font-weight: 700; color: var(--mdd-soft-text); }
+.mdd-font-preview__sample { font-size: 2.2rem; line-height: 1.25; color: var(--theme-text); }

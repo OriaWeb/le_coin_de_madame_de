@@ -130,12 +130,53 @@
 .swatchOff .swatchImg { filter: grayscale(.8); opacity: .6; }
 .swatchOff .swatchName { color: rgba(31, 92, 92, .65); }
 
-.limited {
+/* Thèmes à côté de la catégorie */
+.theme {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(172, 212, 212, .45);
+  font-family: var(--font-sans), sans-serif;
+  font-style: normal;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ardoise);
+  vertical-align: 2px;
+}
+.category .theme:first-child { margin-left: 0; }
+
+/* Stock du tissu choisi */
+.stock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   margin: 0 0 18px;
   font-weight: 700;
   color: var(--sarcelle);
 }
-.limited span { margin-right: 6px; color: var(--cadet); }
+.stockDot { width: 9px; height: 9px; border-radius: 50%; background: #5a9c7d; }
+.stockLow .stockDot { background: var(--bois); }
+.stockLow { color: #8a5a2b; }
+.limited { font-weight: 600; color: var(--sarcelle); }
+
+/* Épuisé : il reste visible, avec la mention « peut revenir » */
+.soldOut {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--ble);
+}
+.soldOut p { margin: 0 0 14px; line-height: 1.55; }
+.soldOutTitle {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 6px !important;
+}
+
+.interest { margin: -8px 0 24px; }
 
 /* Bouton « cousu » */
 .cta {

@@ -1,20 +1,20 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isLoggedIn } from "../access.ts";
 
-/** Marchés et événements où la créatrice sera présente */
+/** Événements (marchés, salons, ateliers…) où la créatrice sera présente */
 export const Markets: CollectionConfig = {
   slug: "markets",
-  labels: { singular: "Marché", plural: "Mes marchés" },
+  labels: { singular: "Événement", plural: "Événements" },
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "date", "place"],
     group: "Mon atelier",
-    description: "Le prochain marché à venir s'affiche automatiquement sur l'accueil.",
+    description: "Marchés, salons, ateliers… Le prochain événement à venir s'affiche automatiquement sur l'accueil.",
   },
   defaultSort: "date",
   access: { read: anyone, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },
   fields: [
-    { name: "name", type: "text", label: "Nom du marché", required: true, admin: { placeholder: "ex. Marché de Noël" } },
+    { name: "name", type: "text", label: "Nom de l'événement", required: true, admin: { placeholder: "ex. Marché de Noël" } },
     {
       type: "row",
       fields: [

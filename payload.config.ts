@@ -11,6 +11,10 @@ import { Media } from "./payload/collections/Media.ts";
 import { Categories } from "./payload/collections/Categories.ts";
 import { Products } from "./payload/collections/Products.ts";
 import { Markets } from "./payload/collections/Markets.ts";
+import { Themes } from "./payload/collections/Themes.ts";
+import { Fonts } from "./payload/collections/Fonts.ts";
+import { ThreadColors } from "./payload/collections/ThreadColors.ts";
+import { Interests } from "./payload/collections/Interests.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -40,7 +44,7 @@ export default buildConfig({
     supportedLanguages: { fr },
     fallbackLanguage: "fr",
   },
-  collections: [Products, Markets, Categories, Media, Users],
+  collections: [Products, Markets, Interests, Fonts, ThreadColors, Categories, Themes, Media, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },

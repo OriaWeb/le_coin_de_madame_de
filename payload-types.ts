@@ -69,7 +69,11 @@ export interface Config {
   collections: {
     products: Product;
     markets: Market;
+    interests: Interest;
+    fonts: Font;
+    'thread-colors': ThreadColor;
     categories: Category;
+    themes: Theme;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -77,11 +81,19 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    products: {
+      interests: 'interests';
+    };
+  };
   collectionsSelect: {
     products: ProductsSelect<false> | ProductsSelect<true>;
     markets: MarketsSelect<false> | MarketsSelect<true>;
+    interests: InterestsSelect<false> | InterestsSelect<true>;
+    fonts: FontsSelect<false> | FontsSelect<true>;
+    'thread-colors': ThreadColorsSelect<false> | ThreadColorsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    themes: ThemesSelect<false> | ThemesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -138,11 +150,18 @@ export interface Product {
   price: number;
   category?: (number | null) | Category;
   /**
-   * Un même modèle peut exister en plusieurs tissus. Quand un coupon est fini, décochez « Disponible » : le reste de la création reste en vente.
+   * Facultatif. Univers ou occasions (Bord de mer, Noël, Naissance…), plusieurs possibles.
+   */
+  themes?: (number | Theme)[] | null;
+  /**
+   * Un même modèle peut exister en plusieurs tissus, chacun avec son stock. Quand le stock arrive à 0, le tissu reste visible sur le site avec la mention « épuisé, peut revenir ».
    */
   fabrics: {
     name: string;
-    available?: boolean | null;
+    /**
+     * Nombre de pièces prêtes à vendre.
+     */
+    stock?: number | null;
     /**
      * La première photo est celle affichée sur l'accueil. Glissez-les pour changer l'ordre.
      */
@@ -151,8 +170,28 @@ export interface Product {
      * Laissez vide pour garder le prix de la création.
      */
     price?: number | null;
+    available?: boolean | null;
     id?: string | null;
   }[];
+  /**
+   * Le client choisit l'écriture et la couleur à l'achat, parmi celles de « Personnalisation ».
+   */
+  personalization?: {
+    enabled?: boolean | null;
+    /**
+     * Laissez vide si le client choisit seulement l'écriture et la couleur.
+     */
+    textLabel?: string | null;
+    maxLength?: number | null;
+    /**
+     * Laissez vide pour proposer toutes les écritures actives.
+     */
+    fonts?: (number | Font)[] | null;
+    /**
+     * Laissez vide pour proposer toutes les couleurs actives.
+     */
+    colors?: (number | ThreadColor)[] | null;
+  };
   /**
    * L'histoire de la pièce, comment elle est faite, à qui l'offrir…
    */
@@ -174,6 +213,14 @@ export interface Product {
   dimensions?: string | null;
   care?: string | null;
   /**
+   * Les personnes qui ont cliqué « Ça m'intéresse » sur cette création.
+   */
+  interests?: {
+    docs?: (number | Interest)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
    * Remplie automatiquement à partir du nom.
    */
   slug?: string | null;
@@ -188,6 +235,22 @@ export interface Product {
  * via the `definition` "categories".
  */
 export interface Category {
+  id: number;
+  name: string;
+  /**
+   * Remplie automatiquement.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Univers ou occasions (Bord de mer, Noël, Naissance…). Une création peut avoir plusieurs thèmes, en plus de sa catégorie.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "themes".
+ */
+export interface Theme {
   id: number;
   name: string;
   /**
@@ -248,7 +311,77 @@ export interface Media {
   };
 }
 /**
- * Le prochain marché à venir s'affiche automatiquement sur l'accueil.
+ * Les écritures proposées aux clients pour personnaliser une création (prénom brodé, flocage…).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fonts".
+ */
+export interface Font {
+  id: number;
+  name: string;
+  family:
+    | 'Dancing Script'
+    | 'Great Vibes'
+    | 'Parisienne'
+    | 'Allura'
+    | 'Sacramento'
+    | 'Satisfy'
+    | 'Pacifico'
+    | 'Lobster'
+    | 'Cookie'
+    | 'Kaushan Script'
+    | 'Caveat'
+    | 'Amatic SC'
+    | 'Fredoka'
+    | 'Comfortaa'
+    | 'Quicksand'
+    | 'Nunito'
+    | 'Montserrat'
+    | 'Bebas Neue'
+    | 'Playfair Display'
+    | 'Lora';
+  /**
+   * Décochez pour la retirer du site sans la supprimer.
+   */
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Les couleurs de fil ou de flocage proposées aux clients.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thread-colors".
+ */
+export interface ThreadColor {
+  id: number;
+  name: string;
+  hex: string;
+  /**
+   * Décochez pour la retirer du site sans la supprimer (fil épuisé…).
+   */
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Les personnes qui ont cliqué « Ça m'intéresse » sur une création. Celles qui ont laissé leur e-mail veulent être prévenues de son retour.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "interests".
+ */
+export interface Interest {
+  id: number;
+  product: number | Product;
+  fabric?: string | null;
+  email?: string | null;
+  status: 'new' | 'notified';
+  summary?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Marchés, salons, ateliers… Le prochain événement à venir s'affiche automatiquement sur l'accueil.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "markets".
@@ -327,8 +460,24 @@ export interface PayloadLockedDocument {
         value: number | Market;
       } | null)
     | ({
+        relationTo: 'interests';
+        value: number | Interest;
+      } | null)
+    | ({
+        relationTo: 'fonts';
+        value: number | Font;
+      } | null)
+    | ({
+        relationTo: 'thread-colors';
+        value: number | ThreadColor;
+      } | null)
+    | ({
         relationTo: 'categories';
         value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'themes';
+        value: number | Theme;
       } | null)
     | ({
         relationTo: 'media';
@@ -388,18 +537,30 @@ export interface ProductsSelect<T extends boolean = true> {
   name?: T;
   price?: T;
   category?: T;
+  themes?: T;
   fabrics?:
     | T
     | {
         name?: T;
-        available?: T;
+        stock?: T;
         photos?: T;
         price?: T;
+        available?: T;
         id?: T;
+      };
+  personalization?:
+    | T
+    | {
+        enabled?: T;
+        textLabel?: T;
+        maxLength?: T;
+        fonts?: T;
+        colors?: T;
       };
   description?: T;
   dimensions?: T;
   care?: T;
+  interests?: T;
   slug?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -420,9 +581,54 @@ export interface MarketsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "interests_select".
+ */
+export interface InterestsSelect<T extends boolean = true> {
+  product?: T;
+  fabric?: T;
+  email?: T;
+  status?: T;
+  summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fonts_select".
+ */
+export interface FontsSelect<T extends boolean = true> {
+  name?: T;
+  family?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thread-colors_select".
+ */
+export interface ThreadColorsSelect<T extends boolean = true> {
+  name?: T;
+  hex?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "themes_select".
+ */
+export interface ThemesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   updatedAt?: T;

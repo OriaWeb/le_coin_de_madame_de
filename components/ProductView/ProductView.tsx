@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import InterestButton from "@/components/InterestButton/InterestButton";
 import type { ProductView as Product } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
+import Personalizer from "./Personalizer";
 import styles from "./ProductView.module.css";
 
 type Props = {
@@ -12,17 +14,22 @@ type Props = {
   children?: ReactNode;
 };
 
-/** Fiche produit : galerie + choix du tissu */
+/** « 3 en stock », « Dernière pièce ! » */
+function stockLabel(stock: number) {
+  if (stock === 1) return "Dernière pièce !";
+  return `${stock} en stock`;
+}
+
+/** Fiche produit : galerie, choix du tissu, stock, personnalisation */
 export default function ProductView({ product, children }: Props) {
-  // Tissus affichés : ceux qui ont des photos ; on présélectionne le premier disponible
-  const fabrics = product.fabrics.filter((f) => f.photos.length > 0);
+  const { fabrics } = product;
   const firstAvailable = fabrics.findIndex((f) => f.available);
   const [fabricIndex, setFabricIndex] = useState(firstAvailable === -1 ? 0 : firstAvailable);
   const [photoIndex, setPhotoIndex] = useState(0);
 
   const fabric = fabrics[fabricIndex];
-  const soldOut = firstAvailable === -1;
   const photo = fabric?.photos[photoIndex] ?? fabric?.photos[0];
+  const inStock = Boolean(fabric?.available);
 
   const chooseFabric = (i: number) => {
     setFabricIndex(i);
@@ -44,7 +51,7 @@ export default function ProductView({ product, children }: Props) {
               priority
             />
           )}
-          {fabric && !fabric.available && <span className={styles.soldBadge}>Victime de son succès</span>}
+          {fabric && !inStock && <span className={styles.soldBadge}>Épuisé · peut revenir</span>}
         </div>
         {fabric && fabric.photos.length > 1 && (
           <div className={styles.thumbs}>
@@ -66,7 +73,16 @@ export default function ProductView({ product, children }: Props) {
 
       {/* ---------- Infos ---------- */}
       <div className={styles.info}>
-        {product.category && <p className={styles.category}>{product.category}</p>}
+        {(product.category || product.themes.length > 0) && (
+          <p className={styles.category}>
+            {product.category}
+            {product.themes.map((t) => (
+              <span key={t} className={styles.theme}>
+                {t}
+              </span>
+            ))}
+          </p>
+        )}
         <h1 className={styles.title}>{product.name}</h1>
 
         <p className={styles.price}>
@@ -87,7 +103,7 @@ export default function ProductView({ product, children }: Props) {
                   className={`${styles.swatch} ${i === fabricIndex ? styles.swatchActive : ""} ${f.available ? "" : styles.swatchOff}`}
                   onClick={() => chooseFabric(i)}
                   aria-pressed={i === fabricIndex}
-                  title={f.available ? f.name : `${f.name} (épuisé)`}
+                  title={f.available ? f.name : `${f.name} (épuisé, peut revenir)`}
                 >
                   <span className={styles.swatchImg} style={{ backgroundImage: `url(${f.photos[0].thumb.src})` }} />
                   <span className={styles.swatchName}>
@@ -100,15 +116,38 @@ export default function ProductView({ product, children }: Props) {
           </fieldset>
         )}
 
-        <p className={styles.limited}>
-          <span aria-hidden="true">✂</span> Quantités limitées
-        </p>
+        {/* Stock du tissu choisi */}
+        {inStock ? (
+          <p className={`${styles.stock} ${fabric.stock <= 3 ? styles.stockLow : ""}`}>
+            <span className={styles.stockDot} aria-hidden="true" />
+            {stockLabel(fabric.stock)}
+            <span className={styles.limited}>· quantités limitées</span>
+          </p>
+        ) : (
+          <div className={styles.soldOut}>
+            <p className={styles.soldOutTitle}>Épuisé pour le moment</p>
+            <p>
+              Ce modèle peut revenir&nbsp;! Dites-moi qu&apos;il vous intéresse et laissez votre e-mail pour être
+              prévenu·e de son retour.
+            </p>
+            <InterestButton productId={product.id} fabric={fabric?.name} emphasis />
+          </div>
+        )}
 
-        {/* PROVISOIRE — le panier (Stripe) arrive à l'étape suivante */}
-        <button type="button" className={styles.cta} disabled>
-          {soldOut || !fabric?.available ? "Ce tissu est épuisé" : "Ajouter au panier"}
-        </button>
-        <p className={styles.ctaNote}>Commande en ligne bientôt disponible.</p>
+        {inStock && product.personalization && <Personalizer options={product.personalization} />}
+
+        {inStock && (
+          <>
+            {/* PROVISOIRE — le panier (Stripe) arrive à l'étape suivante */}
+            <button type="button" className={styles.cta} disabled>
+              Ajouter au panier
+            </button>
+            <p className={styles.ctaNote}>Commande en ligne bientôt disponible.</p>
+            <div className={styles.interest}>
+              <InterestButton productId={product.id} fabric={fabric?.name} />
+            </div>
+          </>
+        )}
 
         <ul className={styles.promises}>
           <li>Cousu main</li>

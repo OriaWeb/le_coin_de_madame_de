@@ -13,8 +13,17 @@ type Props = {
 const MAX_SWATCHES = 4;
 
 export default function ProductCard({ product, priority = false }: Props) {
-  const fabrics = product.availableFabrics;
+  // Tissus en stock d'abord ; si tout est épuisé, on montre quand même la création
+  const fabrics = product.soldOut ? product.fabrics : product.availableFabrics;
   const [first] = fabrics;
+  const totalStock = product.availableFabrics.reduce((sum, f) => sum + f.stock, 0);
+  const badge = product.soldOut
+    ? { text: "Épuisé · peut revenir", out: true }
+    : totalStock === 1
+      ? { text: "Dernière pièce", out: false }
+      : totalStock <= 3
+        ? { text: `Plus que ${totalStock}`, out: false }
+        : null;
   const main = first.photos[0].card;
   // Au survol : 2e photo du même tissu, sinon 1re photo du tissu suivant
   const hover = first.photos[1]?.card ?? fabrics[1]?.photos[0]?.card;
@@ -25,6 +34,7 @@ export default function ProductCard({ product, priority = false }: Props) {
       <div className={styles.photo}>
         <Image src={main.src} alt={main.alt} fill sizes={sizes} priority={priority} className={styles.main} />
         {hover && <Image src={hover.src} alt="" fill sizes={sizes} className={styles.hover} />}
+        {badge && <span className={`${styles.badge} ${badge.out ? styles.badgeOut : ""}`}>{badge.text}</span>}
       </div>
 
       <div className={styles.body}>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard/ProductCard";
-import { getAvailableProducts } from "@/lib/catalog";
+import { getShopProducts } from "@/lib/catalog";
 import styles from "./ProductsShowcase.module.css";
 
 const INSTAGRAM = "https://www.instagram.com/le_coin_de_madame_de/";
@@ -10,7 +10,7 @@ const MAX = 8;
 const MIN_FULL_ROW = 4;
 
 export default async function ProductsShowcase() {
-  const products = await getAvailableProducts(MAX);
+  const products = await getShopProducts(MAX);
 
   return (
     <section className={styles.showcase} aria-labelledby="showcase-title">

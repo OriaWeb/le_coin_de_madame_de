@@ -4,7 +4,9 @@
  *
  *   npm run seed
  *
- * Sans danger si relancé : ne crée que ce qui manque.
+ * Sans danger si relancé sur une base déjà utilisée : les comptes et les créations de démo
+ * ne sont créés que si la base n'en contient aucun (on ne recrée jamais ce qui a été supprimé).
+ * Si la synchronisation du schéma bloque : NODE_ENV=production npm run seed
  */
 import { getPayload } from "payload";
 import config from "../payload.config.ts";
@@ -20,9 +22,11 @@ async function ensureUser(email: string | undefined, password: string | undefine
   await payload.create({ collection: "users", data: { email, password, name, role } });
   log(`compte ${role} créé : ${email}`);
 }
-// Le premier compte devient super admin quoi qu'il arrive (hook) : on crée Oria d'abord
-await ensureUser(process.env.SEED_ADMIN_EMAIL, process.env.SEED_ADMIN_PASSWORD, "Oria", "superadmin");
-await ensureUser(process.env.SEED_CREATRICE_EMAIL, process.env.SEED_CREATRICE_PASSWORD, "Lorem", "creatrice");
+// Seulement sur une base vide. Le premier compte devient super admin (hook) : on crée Oria d'abord
+if ((await payload.count({ collection: "users" })).totalDocs === 0) {
+  await ensureUser(process.env.SEED_ADMIN_EMAIL, process.env.SEED_ADMIN_PASSWORD, "Oria", "superadmin");
+  await ensureUser(process.env.SEED_CREATRICE_EMAIL, process.env.SEED_CREATRICE_PASSWORD, "Lorem", "creatrice");
+} else log("comptes déjà présents : rien à créer");
 
 /* ---------- Catégories ---------- */
 const categoryIds: Record<string, number> = {};
@@ -171,7 +175,9 @@ const PRODUCTS: SeedProduct[] = [
   },
 ];
 
-for (const p of PRODUCTS) {
+const firstRun = (await payload.count({ collection: "products" })).totalDocs === 0;
+if (!firstRun) log("créations déjà présentes : démo non recréée");
+for (const p of firstRun ? PRODUCTS : []) {
   const { totalDocs } = await payload.find({ collection: "products", where: { name: { equals: p.name } }, draft: true, limit: 1, depth: 0 });
   if (totalDocs) {
     log(`création « ${p.name} » déjà présente`);
@@ -200,14 +206,91 @@ for (const p of PRODUCTS) {
   log(`création « ${p.name} » ajoutée (${p.status ?? "published"})`);
 }
 
-/* ---------- Prochain marché ---------- */
-const { totalDocs: markets } = await payload.count({ collection: "markets" });
-if (!markets) {
+/* ---------- Thèmes ---------- */
+for (const name of ["Bord de mer", "Noël", "Naissance"]) {
+  const { totalDocs } = await payload.count({ collection: "themes", where: { name: { equals: name } } });
+  if (!totalDocs) await payload.create({ collection: "themes", data: { name } });
+}
+
+/* ---------- Personnalisation : écritures et couleurs ---------- */
+const FONTS = [
+  { name: "Attachée", family: "Dancing Script" },
+  { name: "Calligraphie", family: "Great Vibes" },
+  { name: "Ronde", family: "Fredoka" },
+  { name: "Capitales", family: "Bebas Neue" },
+] as const;
+for (const f of FONTS) {
+  const { totalDocs } = await payload.count({ collection: "fonts", where: { name: { equals: f.name } } });
+  if (!totalDocs) await payload.create({ collection: "fonts", data: { ...f, active: true } });
+}
+const COLORS = [
+  { name: "Bleu ardoise", hex: "#1F5C5C" },
+  { name: "Bleu marine", hex: "#1E2F5C" },
+  { name: "Rose poudré", hex: "#D99AA5" },
+  { name: "Doré", hex: "#C9A24A" },
+  { name: "Blanc cassé", hex: "#F3EFE6" },
+  { name: "Rouge coquelicot", hex: "#C2382F" },
+];
+for (const c of COLORS) {
+  const { totalDocs } = await payload.count({ collection: "thread-colors", where: { name: { equals: c.name } } });
+  if (!totalDocs) await payload.create({ collection: "thread-colors", data: { ...c, active: true } });
+}
+log("thèmes, écritures et couleurs prêts");
+
+/* ---------- Démo : personnalisation et stocks variés ---------- */
+async function updateDemo(name: string, change: (doc: Record<string, any>) => Record<string, unknown> | null) {
+  const { docs } = await payload.find({ collection: "products", where: { name: { equals: name } }, limit: 1, depth: 0 });
+  const doc = docs[0];
+  if (!doc) return;
+  const data = change(doc as Record<string, any>);
+  if (data) {
+    await payload.update({ collection: "products", id: doc.id, data: { ...data, _status: "published" } });
+    log(`démo mise à jour : « ${name} »`);
+  }
+}
+const themeId = async (name: string) => (await payload.find({ collection: "themes", where: { name: { equals: name } }, limit: 1 })).docs[0]?.id;
+
+await updateDemo("Pochette brodée", (doc) =>
+  doc.personalization?.enabled
+    ? null
+    : { personalization: { enabled: true, textLabel: "Prénom à broder", maxLength: 10 } },
+);
+await updateDemo("Tote bag", (doc) =>
+  doc.personalization?.enabled
+    ? null
+    : {
+        personalization: { enabled: true, textLabel: "Texte à floquer", maxLength: 14 },
+        fabrics: (doc.fabrics as Array<Record<string, unknown>>).map((f, i) => ({ ...f, stock: i === 0 ? 3 : 1 })),
+      },
+);
+// Un modèle entièrement épuisé, pour montrer « peut revenir »
+await updateDemo("Sac cabas", (doc) =>
+  (doc.fabrics as Array<{ stock?: number }>).every((f) => f.stock === 0)
+    ? null
+    : { fabrics: (doc.fabrics as Array<Record<string, unknown>>).map((f) => ({ ...f, stock: 0 })) },
+);
+// Thèmes de démo
+const mer = await themeId("Bord de mer");
+const naissance = await themeId("Naissance");
+await updateDemo("Pochette brodée", (doc) => (doc.themes?.length || !mer ? null : { themes: [mer] }));
+await updateDemo("Coussin", (doc) => (doc.themes?.length || !naissance ? null : { themes: [naissance] }));
+
+/* ---------- Prochain événement ---------- */
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const { totalDocs: upcoming } = await payload.count({
+  collection: "markets",
+  where: { date: { greater_than_equal: today.toISOString() } },
+});
+if (!upcoming) {
+  const date = new Date(today);
+  date.setDate(date.getDate() + ((6 - date.getDay() + 7) % 7 || 7) + 7); // le samedi de la semaine suivante
+  date.setHours(12);
   await payload.create({
     collection: "markets",
-    data: { name: "Lorem ipsum dolor", date: "2026-12-05T12:00:00.000Z", hours: "9h – 18h", place: "Lorem ipsum" },
+    data: { name: "Lorem ipsum dolor", date: date.toISOString(), hours: "9h – 18h", place: "Lorem ipsum" },
   });
-  log("marché du 5 décembre ajouté");
+  log(`événement de démo ajouté le ${date.toLocaleDateString("fr-FR")}`);
 }
 
 log("terminé ✿");

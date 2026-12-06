@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import ProductView from "@/components/ProductView/ProductView";
 import { getPayloadClient, getProductBySlug } from "@/lib/catalog";
+import { googleFontsHref } from "@/payload/fonts";
 import styles from "./page.module.css";
 
 type Props = {
@@ -23,7 +24,7 @@ async function isPreview(searchParams: Props["searchParams"]) {
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug, { draft: await isPreview(searchParams) });
   if (!product) return {};
-  const image = product.availableFabrics[0]?.photos[0]?.large ?? product.fabrics[0]?.photos[0]?.large;
+  const image = (product.availableFabrics[0] ?? product.fabrics[0])?.photos[0]?.large;
   return {
     title: product.name,
     description: `${product.name}, cousu main par Le coin de Madame de. Pièce en quantité limitée.`,
@@ -35,9 +36,12 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const preview = await isPreview(searchParams);
   const product = await getProductBySlug((await params).slug, { draft: preview });
   if (!product) notFound();
+  // Écritures de personnalisation (Google Fonts), chargées seulement sur cette page
+  const fontsHref = googleFontsHref(product.personalization?.fonts.map((f) => f.family) ?? []);
 
   return (
     <main className={styles.page}>
+      {fontsHref && <link rel="stylesheet" href={fontsHref} precedence="default" />}
       {/* Repère pour la barre de l'atelier : « Modifier cette création » */}
       <span hidden data-edit-href={`/atelier/collections/products/${product.id}`} />
 

@@ -9,7 +9,7 @@ export async function Welcome({ user, payload }: ServerProps) {
   const isCreatrice = (user as { role?: string } | null)?.role !== "superadmin";
   const admin = payload.config.routes.admin;
 
-  const [{ totalDocs: published }, { totalDocs: drafts }, { docs: nextMarkets }] = await Promise.all([
+  const [{ totalDocs: published }, { totalDocs: drafts }, { docs: nextMarkets }, { totalDocs: newInterests }] = await Promise.all([
     payload.count({ collection: "products", where: { _status: { equals: "published" } } }),
     payload.count({ collection: "products", where: { _status: { equals: "draft" } } }),
     payload.find({
@@ -19,11 +19,12 @@ export async function Welcome({ user, payload }: ServerProps) {
       limit: 1,
       depth: 0,
     }),
+    payload.count({ collection: "interests", where: { status: { equals: "new" } } }),
   ]);
   const next = nextMarkets[0];
   const nextLabel = next
     ? `${new Date(next.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} · ${next.name}`
-    : "Aucun marché prévu";
+    : "aucun de prévu";
 
   const cards = [
     {
@@ -42,8 +43,14 @@ export async function Welcome({ user, payload }: ServerProps) {
     {
       href: `${admin}/collections/markets`,
       emoji: "⛱",
-      title: "Mes marchés",
+      title: "Événements",
       text: `Prochain : ${nextLabel}`,
+    },
+    {
+      href: `${admin}/collections/interests`,
+      emoji: "♡",
+      title: "Clients intéressés",
+      text: newInterests ? `${newInterests} nouvelle${newInterests > 1 ? "s" : ""} demande${newInterests > 1 ? "s" : ""}` : "Rien de nouveau",
     },
   ];
 

@@ -129,13 +129,16 @@ export const Products: CollectionConfig = {
     {
       name: "personalization",
       type: "group",
-      label: "Personnalisation",
-      admin: { description: "Le client choisit l'écriture et la couleur à l'achat, parmi celles de « Personnalisation »." },
+      label: "Broderie personnalisée",
+      admin: {
+        description:
+          "Le client peut ajouter une broderie à l'achat : un motif, une écriture, ou les deux. Motifs, écritures et couleurs se gèrent dans « Personnalisation ».",
+      },
       fields: [
         {
           name: "enabled",
           type: "checkbox",
-          label: "Le client peut personnaliser cette création",
+          label: "Proposer une broderie sur cette création",
           defaultValue: false,
         },
         {
@@ -143,17 +146,49 @@ export const Products: CollectionConfig = {
           admin: { condition: (_, siblingData) => Boolean(siblingData?.enabled) },
           fields: [
             {
+              name: "allowMotif",
+              type: "checkbox",
+              label: "Motif",
+              defaultValue: true,
+              admin: { width: "50%", description: "Le client choisit un motif prédéfini." },
+            },
+            {
+              name: "allowText",
+              type: "checkbox",
+              label: "Écriture",
+              defaultValue: true,
+              admin: { width: "50%", description: "Le client écrit le texte de son choix." },
+            },
+          ],
+        },
+        {
+          name: "motifs",
+          type: "relationship",
+          relationTo: "motifs",
+          hasMany: true,
+          label: "Motifs proposés",
+          admin: {
+            condition: (_, siblingData) => Boolean(siblingData?.enabled) && siblingData?.allowMotif !== false,
+            description: "Laissez vide pour proposer tous les motifs actifs.",
+          },
+        },
+        {
+          type: "row",
+          admin: { condition: (_, siblingData) => Boolean(siblingData?.enabled) && siblingData?.allowText !== false },
+          fields: [
+            {
               name: "textLabel",
               type: "text",
-              label: "Texte à demander au client",
-              admin: { width: "60%", placeholder: "ex. Prénom à broder", description: "Laissez vide si le client choisit seulement l'écriture et la couleur." },
+              label: "Question posée au client",
+              defaultValue: "Texte à broder",
+              admin: { width: "60%", placeholder: "ex. Prénom à broder" },
             },
             {
               name: "maxLength",
               type: "number",
-              label: "Nombre de lettres max",
+              label: "Nombre de caractères max",
               min: 1,
-              defaultValue: 12,
+              defaultValue: 20,
               admin: { width: "40%", step: 1 },
             },
           ],
@@ -165,7 +200,7 @@ export const Products: CollectionConfig = {
           hasMany: true,
           label: "Écritures proposées",
           admin: {
-            condition: (_, siblingData) => Boolean(siblingData?.enabled),
+            condition: (_, siblingData) => Boolean(siblingData?.enabled) && siblingData?.allowText !== false,
             description: "Laissez vide pour proposer toutes les écritures actives.",
           },
         },
@@ -174,10 +209,10 @@ export const Products: CollectionConfig = {
           type: "relationship",
           relationTo: "thread-colors",
           hasMany: true,
-          label: "Couleurs proposées",
+          label: "Couleurs de fil proposées",
           admin: {
             condition: (_, siblingData) => Boolean(siblingData?.enabled),
-            description: "Laissez vide pour proposer toutes les couleurs actives.",
+            description: "Pour le motif comme pour l'écriture. Laissez vide pour proposer toutes les couleurs actives.",
           },
         },
       ],

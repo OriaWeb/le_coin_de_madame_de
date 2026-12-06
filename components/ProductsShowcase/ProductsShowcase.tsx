@@ -1,9 +1,10 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard/ProductCard";
 import { getShopProducts } from "@/lib/catalog";
+import { INSTAGRAM_URL } from "@/lib/site";
 import styles from "./ProductsShowcase.module.css";
 
-const INSTAGRAM = "https://www.instagram.com/le_coin_de_madame_de/";
+const INSTAGRAM = INSTAGRAM_URL;
 /** 8 en desktop ; le CSS en masque pour n'en garder que 6 en tablette et 4 en mobile */
 const MAX = 8;
 /** En dessous, on complète la grille avec une carte « bientôt » */

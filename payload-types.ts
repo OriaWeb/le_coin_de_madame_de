@@ -70,6 +70,7 @@ export interface Config {
     products: Product;
     markets: Market;
     interests: Interest;
+    motifs: Motif;
     fonts: Font;
     'thread-colors': ThreadColor;
     categories: Category;
@@ -90,6 +91,7 @@ export interface Config {
     products: ProductsSelect<false> | ProductsSelect<true>;
     markets: MarketsSelect<false> | MarketsSelect<true>;
     interests: InterestsSelect<false> | InterestsSelect<true>;
+    motifs: MotifsSelect<false> | MotifsSelect<true>;
     fonts: FontsSelect<false> | FontsSelect<true>;
     'thread-colors': ThreadColorsSelect<false> | ThreadColorsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -174,13 +176,22 @@ export interface Product {
     id?: string | null;
   }[];
   /**
-   * Le client choisit l'écriture et la couleur à l'achat, parmi celles de « Personnalisation ».
+   * Le client peut ajouter une broderie à l'achat : un motif, une écriture, ou les deux. Motifs, écritures et couleurs se gèrent dans « Personnalisation ».
    */
   personalization?: {
     enabled?: boolean | null;
     /**
-     * Laissez vide si le client choisit seulement l'écriture et la couleur.
+     * Le client choisit un motif prédéfini.
      */
+    allowMotif?: boolean | null;
+    /**
+     * Le client écrit le texte de son choix.
+     */
+    allowText?: boolean | null;
+    /**
+     * Laissez vide pour proposer tous les motifs actifs.
+     */
+    motifs?: (number | Motif)[] | null;
     textLabel?: string | null;
     maxLength?: number | null;
     /**
@@ -188,7 +199,7 @@ export interface Product {
      */
     fonts?: (number | Font)[] | null;
     /**
-     * Laissez vide pour proposer toutes les couleurs actives.
+     * Pour le motif comme pour l'écriture. Laissez vide pour proposer toutes les couleurs actives.
      */
     colors?: (number | ThreadColor)[] | null;
   };
@@ -309,6 +320,24 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Les motifs de broderie proposés aux clients, avec une photo et une petite description.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "motifs".
+ */
+export interface Motif {
+  id: number;
+  name: string;
+  image: number | Media;
+  description?: string | null;
+  /**
+   * Décochez pour le retirer du site sans le supprimer.
+   */
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Les écritures proposées aux clients pour personnaliser une création (prénom brodé, flocage…).
@@ -464,6 +493,10 @@ export interface PayloadLockedDocument {
         value: number | Interest;
       } | null)
     | ({
+        relationTo: 'motifs';
+        value: number | Motif;
+      } | null)
+    | ({
         relationTo: 'fonts';
         value: number | Font;
       } | null)
@@ -552,6 +585,9 @@ export interface ProductsSelect<T extends boolean = true> {
     | T
     | {
         enabled?: T;
+        allowMotif?: T;
+        allowText?: T;
+        motifs?: T;
         textLabel?: T;
         maxLength?: T;
         fonts?: T;
@@ -589,6 +625,18 @@ export interface InterestsSelect<T extends boolean = true> {
   email?: T;
   status?: T;
   summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "motifs_select".
+ */
+export interface MotifsSelect<T extends boolean = true> {
+  name?: T;
+  image?: T;
+  description?: T;
+  active?: T;
   updatedAt?: T;
   createdAt?: T;
 }

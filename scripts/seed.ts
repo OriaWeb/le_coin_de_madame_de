@@ -9,6 +9,7 @@
  * Si la synchronisation du schéma bloque : NODE_ENV=production npm run seed
  */
 import { getPayload } from "payload";
+import sharp from "sharp";
 import config from "../payload.config.ts";
 
 const payload = await getPayload({ config });
@@ -235,7 +236,52 @@ for (const c of COLORS) {
   const { totalDocs } = await payload.count({ collection: "thread-colors", where: { name: { equals: c.name } } });
   if (!totalDocs) await payload.create({ collection: "thread-colors", data: { ...c, active: true } });
 }
-log("thèmes, écritures et couleurs prêts");
+
+/* ---------- Personnalisation : motifs de broderie (dessins de démo) ---------- */
+const stitch = (paths: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#EFE6D6"/>
+    <g fill="none" stroke="#1F5C5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.2 1.6">${paths}</g>
+  </svg>`;
+const MOTIFS = [
+  {
+    name: "Coquillage",
+    description: "Lorem ipsum dolor sit amet, coquillage brodé au point de tige (environ 4 cm).",
+    svg: stitch('<path d="M50 78 L22 40 Q50 14 78 40 Z"/><path d="M50 78 L36 30 M50 78 L50 24 M50 78 L64 30"/><path d="M42 78 h16 v6 h-16 z"/>'),
+  },
+  {
+    name: "Ancre",
+    description: "Lorem ipsum dolor sit amet, petite ancre marine (environ 4 cm).",
+    svg: stitch('<circle cx="50" cy="22" r="6"/><path d="M50 28 V80 M36 40 H64"/><path d="M24 62 Q30 82 50 80 Q70 82 76 62"/><path d="M24 62 l-4 6 M76 62 l4 6"/>'),
+  },
+  {
+    name: "Étoile de mer",
+    description: "Lorem ipsum dolor sit amet, étoile de mer aux branches arrondies.",
+    svg: stitch('<path d="M50 16 L58 40 L84 40 L63 55 L71 80 L50 65 L29 80 L37 55 L16 40 L42 40 Z"/>'),
+  },
+  {
+    name: "Cœur",
+    description: "Lorem ipsum dolor sit amet, petit cœur tout simple, parfait pour une naissance.",
+    svg: stitch('<path d="M50 80 C20 60 16 38 30 28 C40 21 48 28 50 34 C52 28 60 21 70 28 C84 38 80 60 50 80 Z"/>'),
+  },
+];
+for (const m of MOTIFS) {
+  const { totalDocs } = await payload.count({ collection: "motifs", where: { name: { equals: m.name } } });
+  if (totalDocs) continue;
+  const filename = `motif-${m.name.normalize("NFD").replace(/[^a-zA-Z]/g, "").toLowerCase()}.png`;
+  const existing = await payload.find({ collection: "media", where: { filename: { equals: filename } }, limit: 1 });
+  let imageId = existing.docs[0]?.id;
+  if (!imageId) {
+    const data = await sharp(Buffer.from(m.svg)).png().toBuffer();
+    imageId = (await payload.create({
+      collection: "media",
+      data: { alt: `Motif brodé : ${m.name}` },
+      file: { data, mimetype: "image/png", name: filename, size: data.length },
+    })).id;
+  }
+  await payload.create({ collection: "motifs", data: { name: m.name, description: m.description, image: imageId, active: true } });
+}
+log("thèmes, motifs, écritures et couleurs prêts");
 
 /* ---------- Démo : personnalisation et stocks variés ---------- */
 async function updateDemo(name: string, change: (doc: Record<string, any>) => Record<string, unknown> | null) {
@@ -253,13 +299,13 @@ const themeId = async (name: string) => (await payload.find({ collection: "theme
 await updateDemo("Pochette brodée", (doc) =>
   doc.personalization?.enabled
     ? null
-    : { personalization: { enabled: true, textLabel: "Prénom à broder", maxLength: 10 } },
+    : { personalization: { enabled: true, allowMotif: true, allowText: true, textLabel: "Prénom à broder", maxLength: 20 } },
 );
 await updateDemo("Tote bag", (doc) =>
   doc.personalization?.enabled
     ? null
     : {
-        personalization: { enabled: true, textLabel: "Texte à floquer", maxLength: 14 },
+        personalization: { enabled: true, allowMotif: false, allowText: true, textLabel: "Texte à broder", maxLength: 20 },
         fabrics: (doc.fabrics as Array<Record<string, unknown>>).map((f, i) => ({ ...f, stock: i === 0 ? 3 : 1 })),
       },
 );

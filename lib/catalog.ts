@@ -1,6 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import type { Media, Product } from "@/payload-types";
+import type { Font, Media, Motif, Product, ThreadColor } from "@/payload-types";
 
 export const getPayloadClient = () => getPayload({ config });
 
@@ -30,9 +30,15 @@ export type FabricView = {
 
 export type FontOption = { id: number; name: string; family: string };
 export type ColorOption = { id: number; name: string; hex: string };
+export type MotifOption = { id: number; name: string; description: string | null; image: Photo | null };
+/** Broderie proposée à l'achat : un motif, une écriture, ou les deux */
 export type Personalization = {
-  /** Libellé du texte demandé (ex. « Prénom à broder »), null = pas de texte */
-  textLabel: string | null;
+  /** Motifs prédéfinis (vide = pas de motif possible) */
+  motifs: MotifOption[];
+  /** Le client peut écrire un texte */
+  allowText: boolean;
+  /** Question posée pour le texte (ex. « Prénom à broder ») */
+  textLabel: string;
   maxLength: number;
   fonts: FontOption[];
   colors: ColorOption[];
@@ -105,24 +111,40 @@ function toView(p: Product): ProductView {
   };
 }
 
-/** Écritures et couleurs proposées : celles choisies sur la fiche, sinon toutes les actives */
+/** Motifs, écritures et couleurs proposés : ceux choisis sur la fiche, sinon tous les actifs */
 async function loadPersonalization(p: Product): Promise<Personalization | null> {
   const perso = p.personalization;
   if (!perso?.enabled) return null;
   const payload = await getPayloadClient();
+  const allowMotif = perso.allowMotif !== false;
+  const allowText = perso.allowText !== false;
+  if (!allowMotif && !allowText) return null;
 
-  const chosenFonts = (perso.fonts ?? []).filter(isObj).filter((f) => f.active !== false);
-  const chosenColors = (perso.colors ?? []).filter(isObj).filter((c) => c.active !== false);
-  const fonts = chosenFonts.length
-    ? chosenFonts
-    : (await payload.find({ collection: "fonts", where: { active: { equals: true } }, sort: "name", limit: 50, depth: 0 })).docs;
-  const colors = chosenColors.length
-    ? chosenColors
-    : (await payload.find({ collection: "thread-colors", where: { active: { equals: true } }, sort: "name", limit: 50, depth: 0 })).docs;
+  const activeOr = async <T extends { active?: boolean | null }>(
+    chosen: (number | T)[] | null | undefined,
+    collection: "fonts" | "thread-colors" | "motifs",
+  ): Promise<T[]> => {
+    const picked = (chosen ?? []).filter(isObj).filter((d) => d.active !== false);
+    if (picked.length) return picked;
+    const { docs } = await payload.find({ collection, where: { active: { equals: true } }, sort: "name", limit: 100, depth: 1 });
+    return docs as unknown as T[];
+  };
+
+  const motifs = allowMotif ? await activeOr<Motif>(perso.motifs, "motifs") : [];
+  const fonts = allowText ? await activeOr<Font>(perso.fonts, "fonts") : [];
+  const colors = await activeOr<ThreadColor>(perso.colors, "thread-colors");
+  if (!motifs.length && !allowText) return null;
 
   return {
-    textLabel: perso.textLabel?.trim() || null,
-    maxLength: perso.maxLength && perso.maxLength > 0 ? perso.maxLength : 12,
+    motifs: motifs.map((m) => ({
+      id: m.id,
+      name: m.name,
+      description: m.description?.trim() || null,
+      image: toPhoto(m.image, m.name, "thumbnail"),
+    })),
+    allowText,
+    textLabel: perso.textLabel?.trim() || "Texte à broder",
+    maxLength: perso.maxLength && perso.maxLength > 0 ? perso.maxLength : 20,
     fonts: fonts.map((f) => ({ id: f.id, name: f.name, family: f.family })),
     colors: colors.map((c) => ({ id: c.id, name: c.name, hex: c.hex })),
   };

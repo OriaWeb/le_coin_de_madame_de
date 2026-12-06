@@ -280,7 +280,7 @@
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-size: .85rem;
-  color: var(--sarcelle);
+  color: var(--ardoise); /* sarcelle sur kraft : 3,5:1, insuffisant */
 }
 .tagDay { font-weight: 700; font-size: .95rem; white-space: nowrap; }
 .tagName { font-size: .85rem; line-height: 1.3; }

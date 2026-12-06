@@ -25,7 +25,7 @@
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-size: 1.05rem;
-  color: var(--sarcelle);
+  color: var(--ardoise); /* sarcelle sur bleu poudre : 3,2:1, insuffisant */
 }
 .hello span { color: var(--blanc); }
 

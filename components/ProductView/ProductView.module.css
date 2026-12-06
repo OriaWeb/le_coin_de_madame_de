@@ -128,7 +128,7 @@
 }
 .swatchName em { font-style: italic; color: var(--sarcelle); }
 .swatchOff .swatchImg { filter: grayscale(.8); opacity: .6; }
-.swatchOff .swatchName { color: rgba(31, 92, 92, .65); }
+.swatchOff .swatchName { color: var(--sarcelle); } /* atténué mais lisible (5,2:1) */
 
 /* Thèmes à côté de la catégorie */
 .theme {

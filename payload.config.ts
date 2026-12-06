@@ -14,6 +14,7 @@ import { Markets } from "./payload/collections/Markets.ts";
 import { Themes } from "./payload/collections/Themes.ts";
 import { Fonts } from "./payload/collections/Fonts.ts";
 import { ThreadColors } from "./payload/collections/ThreadColors.ts";
+import { Motifs } from "./payload/collections/Motifs.ts";
 import { Interests } from "./payload/collections/Interests.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
       titleSuffix: " · Mon atelier",
-      description: "L'atelier du Coin de Madame de",
+      description: "L'atelier du coin de Madame de",
       icons: [{ rel: "icon", type: "image/png", url: "/logo.png" }],
     },
     components: {
@@ -44,7 +45,7 @@ export default buildConfig({
     supportedLanguages: { fr },
     fallbackLanguage: "fr",
   },
-  collections: [Products, Markets, Interests, Fonts, ThreadColors, Categories, Themes, Media, Users],
+  collections: [Products, Markets, Interests, Motifs, Fonts, ThreadColors, Categories, Themes, Media, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },

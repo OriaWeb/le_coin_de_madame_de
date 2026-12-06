@@ -21,6 +21,14 @@
   --style-radius-s: 6px;
   --style-radius-m: 10px;
   --style-radius-l: 16px;
+  /* Texte plus grand que Payload (13 px, 12 px sur tablette) : lisible sur de longues sessions.
+     --base reste à 24 px (24 / 15 rem) : les espacements ne bougent pas. */
+  --base-body-size: 15;
+}
+html,
+html[data-theme] { font-size: 15px; }
+@media (max-width: 1024px) {
+  html, html[data-theme] { font-size: 15px; }
 }
 
 /* ---------- Thème clair « lin » ---------- */
@@ -48,6 +56,8 @@ html[data-theme="light"] {
   --theme-success-500: var(--sarcelle);
   --theme-success-100: #dae6e2;
   --theme-success-50: #e8eee9;
+  /* Textes d'aide, libellés discrets : ≥ 4,5:1 sur tous les fonds clairs */
+  --mdd-help-text: #436a6a;
 
   /* Couleurs propres à nos composants */
   --mdd-nav-bg: #f7f4ee;
@@ -88,6 +98,8 @@ html[data-theme="dark"] {
   --theme-success-500: #a3cccc;
   --theme-success-100: #26393a;
   --theme-success-50: #213030;
+  /* Textes d'aide, libellés discrets : ≥ 4,5:1 sur tous les fonds sombres */
+  --mdd-help-text: #9aa5a2;
 
   --mdd-nav-bg: #182020;
   --mdd-card-bg: #243030;
@@ -101,6 +113,31 @@ html[data-theme="dark"] {
   --mdd-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 28px -18px rgba(0, 0, 0, .6);
 }
 html[data-theme="dark"] .nav { border-right-color: rgba(226, 193, 148, .35); }
+
+/* ---------- Lisibilité des textes secondaires (WCAG AA) ----------
+   Payload les met en --theme-elevation-400/500, trop pâles sur nos fonds. */
+.field-description,
+.status__label,
+.doc-controls__label,
+.upload__dropzoneContent__orText,
+.upload__dropzoneContent__label,
+.array-field__add-row,
+.blocks-field__add-row,
+.collection-list__sub-header,
+.view-description,
+.array-field__add-row .btn__label,
+.array-field__add-row .btn__icon,
+.blocks-field__add-row .btn__label,
+.upload__dragAndDropText { color: var(--mdd-help-text); }
+.upload__dropzoneContent .btn__label { color: var(--theme-text); }
+/* Astérisque « obligatoire » : rouge assez soutenu sur chaque fond */
+html[data-theme="light"] .required { color: #a8322b; }
+html[data-theme="dark"] .required { color: #f08a84; }
+.field-description { font-size: .93rem; line-height: 1.45; }
+input::placeholder,
+textarea::placeholder,
+.rs__placeholder,
+.react-select .rs__placeholder { color: var(--mdd-help-text) !important; opacity: 1; }
 
 body {
   background: var(--theme-bg);

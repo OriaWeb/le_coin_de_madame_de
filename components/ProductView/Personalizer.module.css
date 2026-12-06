@@ -100,7 +100,7 @@
   left: 16px;
   font-size: .75rem;
   font-weight: 700;
-  color: rgba(31, 92, 92, .6);
+  color: var(--ardoise);
 }
 .previewText {
   max-width: 100%;
@@ -109,4 +109,110 @@
   text-align: center;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+/* Oui / Non */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ble);
+}
+.segmented button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ardoise);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.segmented button:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 2px; }
+.segmented .segActive { background: var(--ardoise); color: var(--blanc); }
+
+.options { margin-top: 18px; animation: open .3s var(--ease); }
+@keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Motif / Écriture / Les deux */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 16px;
+  border: 1.5px solid var(--poudre);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ardoise);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s var(--ease);
+}
+.chip:hover { border-color: var(--cadet); }
+.chip:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 2px; }
+
+/* Motifs prédéfinis */
+.motifs { display: flex; flex-wrap: wrap; gap: 10px; }
+.motif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 92px;
+  padding: 8px 6px 10px;
+  border: 1.5px solid var(--poudre);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ardoise);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .2s var(--ease);
+}
+.motif:hover { border-color: var(--cadet); }
+.motif:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 2px; }
+.motifImg {
+  position: relative;
+  width: 72px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ble);
+}
+.motifImg img { object-fit: cover; }
+.motifName { font-size: .82rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.motifDesc { margin: 10px 0 0; font-size: .88rem; line-height: 1.5; color: var(--sarcelle); }
+
+.preview { gap: 14px; flex-wrap: wrap; }
+.previewMotif {
+  position: relative;
+  width: 80px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 253, 248, .7);
+}
+.previewMotif img { object-fit: cover; }
+
+/* Demandes spéciales : Instagram */
+.special {
+  margin: 16px 0 0;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--sarcelle);
+}
+.special a { font-weight: 700; color: var(--ardoise); text-underline-offset: 2px; }
+.special a:hover { color: var(--sarcelle); }
+
+/* Fil clair (blanc cassé, doré…) sur le lin : un léger contour sombre le garde lisible */
+.previewTextLight {
+  text-shadow:
+    0 0 1px rgba(31, 92, 92, .9),
+    0 0 2px rgba(31, 92, 92, .6),
+    0 1px 3px rgba(31, 92, 92, .35);
 }

@@ -41,9 +41,22 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
     const desktop = window.matchMedia(DESKTOP_QUERY);
     const onResize = (m: MediaQueryListEvent) => m.matches && setMenuOpen(false);
 
+    // Le reste de la page devient inerte : ni focus clavier, ni clic, ignoré par les lecteurs d'écran
+    const header = document.querySelector("header");
+    const behind = [...document.body.children].filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement &&
+        el !== header &&
+        !el.inert &&
+        // l'annonceur de Next doit pouvoir lire le titre de la nouvelle page
+        !["SCRIPT", "NEXT-ROUTE-ANNOUNCER"].includes(el.tagName),
+    );
+    behind.forEach((el) => (el.inert = true));
+
     document.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onResize);
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.body.classList.remove("no-scroll");
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onResize);

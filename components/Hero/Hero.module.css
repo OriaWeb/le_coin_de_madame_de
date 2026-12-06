@@ -82,7 +82,7 @@
   background: var(--ardoise);
   color: var(--blanc);
   font-weight: 700;
-  outline: 1.5px dashed rgba(247, 248, 242, .5);
+  outline: 1.5px dashed rgb(var(--blanc-rgb) / .5);
   outline-offset: -6px;
   transition: background-color .2s var(--ease), transform .2s var(--ease);
 }
@@ -114,7 +114,7 @@
 }
 .threadReveal {
   fill: none;
-  stroke: #fff;
+  stroke: var(--carte);
   stroke-width: 24;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -128,9 +128,9 @@
   margin: 0;
   width: var(--w);
   padding: 10px 10px 0;
-  background: #fff;
+  background: var(--carte);
   border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(31, 92, 92, .12), 0 12px 28px -12px rgba(31, 92, 92, .35);
+  box-shadow: 0 1px 2px rgb(var(--ardoise-rgb) / .12), 0 12px 28px -12px rgb(var(--ardoise-rgb) / .35);
   transform: rotate(var(--r));
   /* backwards (et non both) : une fois l'animation finie, elle ne bloque plus la transition du survol */
   animation: drop .7s var(--ease) backwards;
@@ -141,7 +141,7 @@
 .polaroid:hover {
   z-index: 5;
   transform: rotate(0deg) scale(1.04);
-  box-shadow: 0 2px 4px rgba(31, 92, 92, .12), 0 22px 40px -14px rgba(31, 92, 92, .4);
+  box-shadow: 0 2px 4px rgb(var(--ardoise-rgb) / .12), 0 22px 40px -14px rgb(var(--ardoise-rgb) / .4);
 }
 @keyframes drop {
   from { opacity: 0; transform: translateY(-24px) rotate(calc(var(--r) * 2.5)); }
@@ -172,17 +172,17 @@
   width: 84px;
   height: 24px;
   transform: translateX(-50%) rotate(var(--tr, -4deg));
-  background: rgba(231, 209, 179, .82);
+  background: rgb(var(--ble-rgb) / .82);
   clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 12%, 96% 0, 100% 10%, 100% 92%, 96% 100%, 92% 88%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 90%);
   z-index: 1;
 }
 
 .p1 { --w: 250px; --r: -6deg; --d: .05s; top: 30px; left: 2%; }
 .p2 { --w: 205px; --r: 5deg; --d: .2s; --tr: 6deg; top: 0; left: 54%; }
-.p2 .tape { background: rgba(172, 212, 212, .8); }
+.p2 .tape { background: rgb(var(--poudre-rgb) / .8); }
 .p3 { --w: 200px; --r: 3deg; --d: .35s; --tr: -8deg; top: 318px; left: 32%; }
 .p4 { --w: 195px; --r: -4deg; --d: .5s; top: 262px; left: 67%; }
-.p4 .tape { background: rgba(172, 212, 212, .8); }
+.p4 .tape { background: rgb(var(--poudre-rgb) / .8); }
 
 /* ---------- Gribouillis ---------- */
 .doodle {
@@ -256,7 +256,7 @@
   background: var(--ble);
   color: var(--ardoise);
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
-  filter: drop-shadow(0 6px 10px rgba(31, 92, 92, .2));
+  filter: drop-shadow(0 6px 10px rgb(var(--ardoise-rgb) / .2));
   transform: rotate(-8deg);
   transform-origin: 0 50%;
   animation: fadeIn .6s 1.2s both;

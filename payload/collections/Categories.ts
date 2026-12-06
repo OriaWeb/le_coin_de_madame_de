@@ -6,6 +6,7 @@ export const Categories: CollectionConfig = {
   slug: "categories",
   labels: { singular: "Catégorie", plural: "Catégories" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     group: "Réglages",
     description: "Pour ranger les créations dans la boutique (broderie, flocage, couture…).",

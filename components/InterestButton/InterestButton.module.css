@@ -13,7 +13,7 @@
   transition: background-color .2s var(--ease), border-color .2s var(--ease);
 }
 .trigger span { font-size: 1.15rem; line-height: 1; }
-.trigger:hover { background: rgba(172, 212, 212, .3); border-color: var(--sarcelle); }
+.trigger:hover { background: rgb(var(--poudre-rgb) / .3); border-color: var(--sarcelle); }
 .trigger:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 3px; }
 
 /* Pièce épuisée : le bouton devient l'action principale */
@@ -21,7 +21,7 @@
   border-style: solid;
   background: var(--ardoise);
   color: var(--blanc);
-  outline: 1.5px dashed rgba(247, 248, 242, .5);
+  outline: 1.5px dashed rgb(var(--blanc-rgb) / .5);
   outline-offset: -6px;
 }
 .emphasis:hover { background: var(--sarcelle); }
@@ -31,7 +31,7 @@
   padding: 16px 18px;
   border: 1.5px dashed var(--bois);
   border-radius: 10px;
-  background: #fffdf8;
+  background: var(--creme);
 }
 .label { display: block; margin-bottom: 8px; font-weight: 700; font-size: .95rem; }
 .label small { font-weight: 400; color: var(--sarcelle); }
@@ -42,7 +42,7 @@
   padding: 11px 14px;
   border: 1.5px solid var(--poudre);
   border-radius: 999px;
-  background: #fff;
+  background: var(--carte);
   color: var(--ardoise);
   font: inherit;
 }
@@ -59,7 +59,7 @@
 }
 .row button:hover:not(:disabled) { background: var(--sarcelle); }
 .row button:disabled { opacity: .6; cursor: wait; }
-.error { margin: 8px 0 0; color: #a3352b; font-size: .88rem; font-weight: 600; }
+.error { margin: 8px 0 0; color: var(--erreur); font-size: .88rem; font-weight: 600; }
 .legal { margin: 8px 0 0; font-size: .78rem; color: var(--sarcelle); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
@@ -70,11 +70,11 @@
   margin: 0;
   padding: 10px 18px;
   border-radius: 999px;
-  background: rgba(172, 212, 212, .35);
+  background: rgb(var(--poudre-rgb) / .35);
   color: var(--ardoise);
   font-weight: 700;
 }
-.done span { color: #c2665a; }
+.done span { color: var(--corail); }
 
 @media (max-width: 420px) {
   .row { flex-direction: column; }

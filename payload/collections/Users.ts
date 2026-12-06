@@ -12,6 +12,7 @@ export const Users: CollectionConfig = {
     cookies: { sameSite: "Lax" },
   },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     defaultColumns: ["name", "email", "role"],
     group: "Réglages",

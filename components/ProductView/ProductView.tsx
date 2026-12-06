@@ -38,6 +38,26 @@ export default function ProductView({ product, children }: Props) {
 
   return (
     <div className={styles.layout}>
+      {/* ---------- En-tête : nom et prix (au-dessus de la photo sur mobile) ---------- */}
+      <div className={styles.head}>
+        {(product.category || product.themes.length > 0) && (
+          <p className={styles.category}>
+            {product.category}
+            {product.themes.map((t) => (
+              <span key={t} className={styles.theme}>
+                {t}
+              </span>
+            ))}
+          </p>
+        )}
+        <h1 className={styles.title}>{product.name}</h1>
+
+        <p className={styles.price}>
+          <span className={styles.priceHole} aria-hidden="true" />
+          {formatPrice(fabric?.price ?? product.price)}
+        </p>
+      </div>
+
       {/* ---------- Galerie ---------- */}
       <div className={styles.gallery}>
         <div className={styles.mainPhoto}>
@@ -73,23 +93,6 @@ export default function ProductView({ product, children }: Props) {
 
       {/* ---------- Infos ---------- */}
       <div className={styles.info}>
-        {(product.category || product.themes.length > 0) && (
-          <p className={styles.category}>
-            {product.category}
-            {product.themes.map((t) => (
-              <span key={t} className={styles.theme}>
-                {t}
-              </span>
-            ))}
-          </p>
-        )}
-        <h1 className={styles.title}>{product.name}</h1>
-
-        <p className={styles.price}>
-          <span className={styles.priceHole} aria-hidden="true" />
-          {formatPrice(fabric?.price ?? product.price)}
-        </p>
-
         {fabrics.length > 0 && (
           <fieldset className={styles.fabrics}>
             <legend>

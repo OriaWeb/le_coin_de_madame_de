@@ -10,6 +10,7 @@ export const Interests: CollectionConfig = {
   slug: "interests",
   labels: { singular: "Client intéressé", plural: "Clients intéressés" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "summary",
     defaultColumns: ["product", "fabric", "email", "status", "createdAt"],
     group: "Mon atelier",

@@ -166,6 +166,13 @@ h1, h2, h3,
 
 /* Menu de gauche */
 .nav { background: var(--mdd-nav-bg); border-right: 1px dashed var(--bois); }
+
+/* Correctif Payload : sous 1440 px, avant l'hydratation, la grille vaut « 1fr auto » avec le menu masqué,
+   ce qui pousse tout le contenu à droite pendant le chargement (gros décalage de mise en page).
+   Le menu étant masqué à ce moment-là, une seule colonne pleine largeur. */
+@media (max-width: 1440px) {
+  .template-default:not(.template-default--nav-hydrated) { grid-template-columns: minmax(0, 1fr); }
+}
 .nav-group__toggle { font-family: "Lora", Georgia, serif; font-style: italic; color: var(--mdd-soft-text); }
 
 /* ---------- Logo (page de connexion) ---------- */
@@ -305,3 +312,60 @@ h1, h2, h3,
 }
 .mdd-font-preview__label { font-size: .8rem; font-weight: 700; color: var(--mdd-soft-text); }
 .mdd-font-preview__sample { font-size: 2.2rem; line-height: 1.25; color: var(--theme-text); }
+
+/* Liste « Mes créations » : vignette */
+.mdd-cover {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--theme-elevation-100);
+}
+.cell-listStock .mdd-pill { width: fit-content; }
+
+/* Photos d'un tissu : on reconnaît une photo à l'image, pas au nom de fichier */
+.upload-field-card--size-small .upload-relationship-details__thumbnail {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.upload-field-card--size-small .upload-relationship-details__thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.upload-field-card--size-small .upload-relationship-details__filename,
+.upload-field-card--size-small .upload-relationship-details__filename a {
+  font-size: 0.85rem;
+  color: var(--mdd-help-text);
+}
+
+/* Téléphone : statut et boutons passent à la ligne au lieu d'être coupés */
+@media (max-width: 768px) {
+  .doc-controls__content,
+  .doc-controls__controls {
+    overflow: visible;
+  }
+  .doc-controls__meta,
+  .doc-controls__controls {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .doc-controls__meta {
+    width: auto;
+  }
+  .doc-controls__list-item.doc-controls__value-wrap {
+    overflow: visible;
+  }
+  .doc-controls,
+  .doc-controls__wrapper,
+  .doc-controls__controls-wrapper {
+    height: auto;
+  }
+  .doc-controls {
+    padding-block: 8px 12px;
+  }
+}

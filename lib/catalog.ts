@@ -189,7 +189,7 @@ export async function getProductBySlug(slug: string, { draft = false } = {}): Pr
   return { ...toView(doc), personalization: await loadPersonalization(doc) };
 }
 
-/* ---------- Marchés ---------- */
+/* ---------- Événements (collection « markets ») ---------- */
 export type MarketView = { day: string; name: string; place: string | null; hours: string | null };
 
 /** Prochain marché à venir (aujourd'hui inclus) */

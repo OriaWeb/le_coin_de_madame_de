@@ -44,6 +44,25 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { fr },
     fallbackLanguage: "fr",
+    // Formulations plus simples que les traductions par défaut de Payload (« un(e) nouveau ou nouvelle »…)
+    translations: {
+      fr: {
+        general: {
+          createNew: "Ajouter",
+          createNewLabel: "Ajouter : {{label}}",
+          creatingNewLabel: "Nouveau : {{label}}",
+          created: "Créé le",
+          createdAt: "Créé le",
+        },
+        fields: {
+          addNew: "Ajouter",
+          addNewLabel: "Ajouter : {{label}}",
+          chooseFromExisting: "Choisir dans mes photos",
+          chooseLabel: "Choisir : {{label}}",
+          newLabel: "Nouveau : {{label}}",
+        },
+      },
+    },
   },
   collections: [Products, Markets, Interests, Motifs, Fonts, ThreadColors, Categories, Themes, Media, Users],
   editor: lexicalEditor(),

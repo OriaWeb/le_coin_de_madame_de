@@ -4,12 +4,18 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 56px;
+  grid-template-areas:
+    "gallery head"
+    "gallery info";
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
   align-items: start;
 }
+.head { grid-area: head; padding-top: 6px; }
+.info { grid-area: info; }
 
 /* ---------- Galerie ---------- */
-.gallery { position: sticky; top: calc(72px + 24px); }
+.gallery { grid-area: gallery; position: sticky; top: calc(72px + 24px); }
 
 .mainPhoto {
   position: relative;
@@ -17,7 +23,7 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--ble);
-  box-shadow: 0 1px 2px rgba(31, 92, 92, .1), 0 18px 40px -24px rgba(31, 92, 92, .45);
+  box-shadow: 0 1px 2px rgb(var(--ardoise-rgb) / .1), 0 18px 40px -24px rgb(var(--ardoise-rgb) / .45);
 }
 .mainPhoto img { object-fit: cover; animation: fade .35s var(--ease); }
 @keyframes fade { from { opacity: 0; } }
@@ -32,7 +38,7 @@
   color: var(--blanc);
   font-size: .85rem;
   font-weight: 700;
-  outline: 1px dashed rgba(247, 248, 242, .5);
+  outline: 1px dashed rgb(var(--blanc-rgb) / .5);
   outline-offset: -4px;
 }
 
@@ -56,9 +62,12 @@
 .thumb:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: 2px; }
 
 /* ---------- Infos ---------- */
-.info { padding-top: 6px; }
 
 .category {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
   margin: 0 0 6px;
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
@@ -109,7 +118,7 @@
   padding: 6px 14px 6px 6px;
   border: 1.5px solid var(--poudre);
   border-radius: 999px;
-  background: #fff;
+  background: var(--carte);
   color: var(--ardoise);
   font: inherit;
   font-size: .92rem;
@@ -133,18 +142,15 @@
 /* Thèmes à côté de la catégorie */
 .theme {
   display: inline-block;
-  margin-left: 8px;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(172, 212, 212, .45);
+  background: rgb(var(--poudre-rgb) / .45);
   font-family: var(--font-sans), sans-serif;
   font-style: normal;
   font-size: .78rem;
   font-weight: 700;
   color: var(--ardoise);
-  vertical-align: 2px;
 }
-.category .theme:first-child { margin-left: 0; }
 
 /* Stock du tissu choisi */
 .stock {
@@ -156,9 +162,9 @@
   font-weight: 700;
   color: var(--sarcelle);
 }
-.stockDot { width: 9px; height: 9px; border-radius: 50%; background: #5a9c7d; }
+.stockDot { width: 9px; height: 9px; border-radius: 50%; background: var(--vert-stock); }
 .stockLow .stockDot { background: var(--bois); }
-.stockLow { color: #8a5a2b; }
+.stockLow { color: var(--kraft-fonce); }
 .limited { font-weight: 600; color: var(--sarcelle); }
 
 /* Épuisé : il reste visible, avec la mention « peut revenir » */
@@ -190,7 +196,7 @@
   font: inherit;
   font-weight: 700;
   font-size: 1.02rem;
-  outline: 1.5px dashed rgba(247, 248, 242, .5);
+  outline: 1.5px dashed rgb(var(--blanc-rgb) / .5);
   outline-offset: -6px;
   cursor: pointer;
   transition: background-color .2s var(--ease);
@@ -218,7 +224,7 @@
   margin: 24px 0 0;
   padding: 18px 20px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--carte);
 }
 .details div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
 .details dt { font-weight: 700; }
@@ -226,7 +232,16 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; gap: 28px; }
+  /* Nom et prix d'abord, puis la photo, puis le reste */
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "gallery" "info";
+    grid-template-rows: auto;
+  }
+  .head { padding-top: 0; }
+  .head .title { margin-bottom: 12px; }
+  .head .price { margin-bottom: 18px; }
+  .gallery { margin-bottom: 28px; }
   .gallery { position: static; }
   .cta { max-width: none; }
 }

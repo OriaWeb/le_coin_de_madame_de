@@ -44,15 +44,15 @@ export default async function ProductsShowcase() {
             <p>De nouvelles pièces arrivent très bientôt. En attendant, venez voir les coulisses&nbsp;!</p>
             <div className={styles.emptyLinks}>
               <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Suivre l&apos;atelier sur Instagram</a>
-              <Link href="/marches">Me retrouver en marché</Link>
+              <Link href="/evenements">Me retrouver sur un événement</Link>
             </div>
           </div>
         ) : (
           <>
             <ul className={styles.grid}>
-              {products.map((product, i) => (
+              {products.map((product) => (
                 <li key={product.slug}>
-                  <ProductCard product={product} priority={i < 4} />
+                  <ProductCard product={product} />
                 </li>
               ))}
               {products.length < MIN_FULL_ROW && (

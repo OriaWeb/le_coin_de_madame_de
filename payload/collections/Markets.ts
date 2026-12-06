@@ -6,6 +6,7 @@ export const Markets: CollectionConfig = {
   slug: "markets",
   labels: { singular: "Événement", plural: "Événements" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     defaultColumns: ["name", "date", "place"],
     group: "Mon atelier",

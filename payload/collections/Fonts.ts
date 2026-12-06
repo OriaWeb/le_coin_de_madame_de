@@ -7,6 +7,7 @@ export const Fonts: CollectionConfig = {
   slug: "fonts",
   labels: { singular: "Police", plural: "Polices" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     defaultColumns: ["name", "family", "active"],
     group: "Personnalisation",

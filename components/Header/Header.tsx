@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: "/creations", label: "Créations" },
   { href: "/ateliers", label: "Ateliers" },
   { href: "/a-propos", label: "À propos" },
-  { href: "/marches", label: "Marchés" },
+  { href: "/evenements", label: "Événements" },
   { href: "/contact", label: "Contact" },
 ];
 

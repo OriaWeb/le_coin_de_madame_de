@@ -10,7 +10,7 @@
   padding: 6px;
   border-radius: 999px;
   background: var(--ardoise);
-  box-shadow: 0 10px 30px -10px rgba(31, 92, 92, .6);
+  box-shadow: 0 10px 30px -10px rgb(var(--ardoise-rgb) / .6);
   transform: translateX(-50%);
   font-size: .9rem;
   font-weight: 700;
@@ -22,7 +22,7 @@
   color: var(--blanc);
   transition: background-color .2s var(--ease);
 }
-.bar a:hover { background: rgba(247, 248, 242, .12); }
+.bar a:hover { background: rgb(var(--blanc-rgb) / .12); }
 .bar a:focus-visible { outline: 2px solid var(--poudre); outline-offset: 2px; }
 
 .home { font-family: var(--font-serif), Georgia, serif; font-style: italic; color: var(--poudre) !important; }

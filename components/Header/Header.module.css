@@ -6,12 +6,18 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 248, 242, .92);
+  background: rgb(var(--blanc-rgb) / .92);
   backdrop-filter: saturate(1.2) blur(8px);
   -webkit-backdrop-filter: saturate(1.2) blur(8px);
-  transition: box-shadow .3s var(--ease);
+  /* Au défilement le bandeau glisse vers le haut (transform) au lieu de changer de hauteur :
+     la page en dessous ne bouge pas et rien n'est recalculé. */
+  --header-shift: calc(var(--header-h) - var(--header-h-scrolled));
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
 }
-.scrolled { box-shadow: 0 6px 20px -14px rgba(31, 92, 92, .45); }
+.scrolled {
+  transform: translateY(calc(var(--header-shift) * -1));
+  box-shadow: 0 6px 20px -14px rgb(var(--ardoise-rgb) / .45);
+}
 
 .wrap {
   max-width: 1240px;
@@ -21,9 +27,12 @@
   display: flex;
   align-items: center;
   gap: 32px;
-  transition: height .3s var(--ease);
 }
-.scrolled .wrap { height: var(--header-h-scrolled); }
+/* Contenu recentré dans la partie restée visible */
+.brand,
+.actions { transition: transform .3s var(--ease); }
+.scrolled .brand,
+.scrolled .actions { transform: translateY(calc(var(--header-shift) / 2)); }
 
 /* Ligne de piqûre (fil couture) */
 .seam {
@@ -45,10 +54,13 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  transition: width .3s var(--ease), height .3s var(--ease), transform .5s var(--ease);
+  --logo-scale: 1;
+  transform-origin: right center;
+  transform: scale(var(--logo-scale));
+  transition: transform .4s var(--ease);
 }
-.scrolled .logo { width: 54px; height: 54px; }
-.brand:hover .logo { transform: rotate(-6deg); }
+.scrolled .logo { --logo-scale: .75; }
+.brand:hover .logo { transform: scale(var(--logo-scale)) rotate(-6deg); }
 
 .brandText { display: flex; flex-direction: column; line-height: 1; }
 .brandSmall {
@@ -179,12 +191,18 @@
 .menuOpen .burger span:nth-child(2) { opacity: 0; }
 .menuOpen .burger span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
 
+/* Grand écran : les liens suivent le recentrage du bandeau réduit */
+@media (min-width: 1081px) {
+  .nav { transition: transform .3s var(--ease); }
+  .scrolled .nav { transform: translateY(calc(var(--header-shift) / 2)); }
+}
+
 /* Passage au menu burger — garder en phase avec DESKTOP_QUERY dans Header.tsx */
 @media (max-width: 1080px) {
   .header { --header-h: 76px; --header-h-scrolled: 64px; }
   .wrap { padding: 0 16px; gap: 12px; }
   .logo { width: 56px; height: 56px; }
-  .scrolled .logo { width: 46px; height: 46px; }
+  .scrolled .logo { --logo-scale: .82; }
   .brandName { font-size: 1.3rem; }
   .brandSmall { font-size: .85rem; }
   .actions { margin-left: auto; }

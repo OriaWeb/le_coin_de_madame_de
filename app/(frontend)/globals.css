@@ -10,6 +10,23 @@
   --ble: #E7D1B3;          /* Cartes produits, encarts */
   --blanc: #F7F8F2;        /* Fond principal */
 
+  /* Couleurs d'appoint */
+  --carte: #FFFFFF;        /* Fond des cartes et champs */
+  --creme: #FFFDF8;        /* Encarts « fiche » (broderie, formulaire) */
+  --kraft-fonce: #8A5A2B;  /* Texte sur kraft, stock faible */
+  --vert-stock: #5A9C7D;   /* Pastille « en stock » */
+  --corail: #C2665A;       /* Cœur « c'est noté » */
+  --erreur: #A3352B;       /* Messages d'erreur */
+
+  /* Mêmes couleurs en composantes RVB, pour les transparences : rgb(var(--ardoise-rgb) / .3) */
+  --ardoise-rgb: 31 92 92;
+  --poudre-rgb: 172 212 212;
+  --bois-rgb: 226 193 148;
+  --ble-rgb: 231 209 179;
+  --blanc-rgb: 247 248 242;
+  --carte-rgb: 255 255 255;
+  --creme-rgb: 255 253 248;
+
   /* --font-serif (Lora) et --font-sans (Nunito Sans) viennent de next/font dans app/layout.tsx */
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -29,6 +46,14 @@ body.no-scroll { overflow: hidden; }
 
 a { color: inherit; text-decoration: none; }
 
+/* Mouvement réduit : plus aucune animation ni transition, tout s'affiche directement à sa place */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -6,6 +6,7 @@ export const ThreadColors: CollectionConfig = {
   slug: "thread-colors",
   labels: { singular: "Couleur", plural: "Couleurs" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     defaultColumns: ["name", "hex", "active"],
     group: "Personnalisation",

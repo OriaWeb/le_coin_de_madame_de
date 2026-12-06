@@ -7,6 +7,7 @@ export const Themes: CollectionConfig = {
   slug: "themes",
   labels: { singular: "Thème", plural: "Thèmes" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     group: "Réglages",
     description: "Univers ou occasions (Bord de mer, Noël, Naissance…). Une création peut avoir plusieurs thèmes, en plus de sa catégorie.",

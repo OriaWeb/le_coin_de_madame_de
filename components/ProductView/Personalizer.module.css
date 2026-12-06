@@ -4,7 +4,7 @@
   padding: 18px 20px 20px;
   border: 1.5px dashed var(--bois);
   border-radius: 12px;
-  background: #fffdf8;
+  background: var(--creme);
 }
 .title {
   margin: 0 0 14px;
@@ -26,7 +26,7 @@
   padding: 12px 64px 12px 16px;
   border: 1.5px solid var(--poudre);
   border-radius: 999px;
-  background: #fff;
+  background: var(--carte);
   color: var(--ardoise);
   font: inherit;
 }
@@ -45,7 +45,7 @@
   padding: 8px 16px;
   border: 1.5px solid var(--poudre);
   border-radius: 999px;
-  background: #fff;
+  background: var(--carte);
   color: var(--ardoise);
   font-size: 1.2rem;
   line-height: 1.2;
@@ -70,7 +70,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(31, 92, 92, .2);
+  box-shadow: inset 0 0 0 1px rgb(var(--ardoise-rgb) / .2);
 }
 .color:hover { border-color: var(--poudre); }
 
@@ -89,8 +89,8 @@
   border-radius: 8px;
   background-color: var(--ble);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  box-shadow: inset 0 0 0 6px rgba(255, 253, 248, .5);
-  outline: 1.5px dashed rgba(31, 92, 92, .25);
+  box-shadow: inset 0 0 0 6px rgb(var(--creme-rgb) / .5);
+  outline: 1.5px dashed rgb(var(--ardoise-rgb) / .25);
   outline-offset: -12px;
   overflow: hidden;
 }
@@ -108,23 +108,28 @@
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+  text-shadow: 0 1px 0 rgb(var(--carte-rgb) / .35);
 }
 
 /* Oui / Non */
+/* Deux choix de même largeur ; sur petit écran le texte passe à la ligne dans son bouton */
 .segmented {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 4px;
+  max-width: 420px;
   margin: 0 0 4px;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--ble);
 }
 .segmented button {
-  padding: 9px 18px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 10px;
+  line-height: 1.25;
+  text-align: center;
   background: none;
   color: var(--ardoise);
   font: inherit;
@@ -145,7 +150,7 @@
   padding: 8px 16px;
   border: 1.5px solid var(--poudre);
   border-radius: 999px;
-  background: #fff;
+  background: var(--carte);
   color: var(--ardoise);
   font: inherit;
   font-size: .92rem;
@@ -167,7 +172,7 @@
   padding: 8px 6px 10px;
   border: 1.5px solid var(--poudre);
   border-radius: 10px;
-  background: #fff;
+  background: var(--carte);
   color: var(--ardoise);
   font: inherit;
   cursor: pointer;
@@ -195,7 +200,7 @@
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(255, 253, 248, .7);
+  box-shadow: 0 0 0 3px rgb(var(--creme-rgb) / .7);
 }
 .previewMotif img { object-fit: cover; }
 
@@ -212,7 +217,7 @@
 /* Fil clair (blanc cassé, doré…) sur le lin : un léger contour sombre le garde lisible */
 .previewTextLight {
   text-shadow:
-    0 0 1px rgba(31, 92, 92, .9),
-    0 0 2px rgba(31, 92, 92, .6),
-    0 1px 3px rgba(31, 92, 92, .35);
+    0 0 1px rgb(var(--ardoise-rgb) / .9),
+    0 0 2px rgb(var(--ardoise-rgb) / .6),
+    0 1px 3px rgb(var(--ardoise-rgb) / .35);
 }

@@ -12,8 +12,9 @@ export const Products: CollectionConfig = {
   slug: "products",
   labels: { singular: "Création", plural: "Mes créations" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
-    defaultColumns: ["name", "category", "price", "_status", "updatedAt"],
+    defaultColumns: ["name", "listCover", "listStock", "price", "_status"],
     listSearchableFields: ["name"],
     group: "Mon atelier",
     description: "Les créations en vente sur le site. Rien n'apparaît sur le site tant que vous n'avez pas cliqué sur « Publier ».",
@@ -28,6 +29,23 @@ export const Products: CollectionConfig = {
     delete: isLoggedIn,
   },
   fields: [
+    // Colonnes de la liste uniquement (photo et stock), rien dans le formulaire ni en base
+    {
+      name: "listCover",
+      type: "ui",
+      label: "Photo",
+      admin: {
+        components: { Cell: "/payload/admin/ProductCells#CoverCell", Field: false },
+      },
+    },
+    {
+      name: "listStock",
+      type: "ui",
+      label: "Stock",
+      admin: {
+        components: { Cell: "/payload/admin/ProductCells#StockCell", Field: false },
+      },
+    },
     {
       name: "name",
       type: "text",
@@ -67,7 +85,7 @@ export const Products: CollectionConfig = {
       name: "fabrics",
       type: "array",
       label: "Tissus",
-      labels: { singular: "Tissu", plural: "Tissus" },
+      labels: { singular: "un tissu", plural: "Tissus" },
       required: true,
       minRows: 1,
       admin: {

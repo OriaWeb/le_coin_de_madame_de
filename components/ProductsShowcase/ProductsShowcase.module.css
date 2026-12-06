@@ -47,7 +47,7 @@
   gap: 12px;
   padding: 20px 22px 18px;
   background: var(--blanc);
-  box-shadow: 0 1px 2px rgba(31, 92, 92, .12), 0 10px 22px -14px rgba(31, 92, 92, .4);
+  box-shadow: 0 1px 2px rgb(var(--ardoise-rgb) / .12), 0 10px 22px -14px rgb(var(--ardoise-rgb) / .4);
   transform: rotate(1.5deg);
 }
 .note p {
@@ -63,7 +63,7 @@
   width: 78px;
   height: 22px;
   transform: translateX(-50%) rotate(-3deg);
-  background: rgba(226, 193, 148, .85);
+  background: rgb(var(--bois-rgb) / .85);
   clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 12%, 96% 0, 100% 10%, 100% 92%, 96% 100%, 92% 88%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 90%);
 }
 .scissors {
@@ -98,7 +98,7 @@
   color: var(--ardoise);
   transition: background-color .25s var(--ease);
 }
-.soon:hover { background: rgba(247, 248, 242, .5); }
+.soon:hover { background: rgb(var(--blanc-rgb) / .5); }
 .soonTitle { font-family: var(--font-serif), Georgia, serif; font-size: 1.2rem; font-weight: 600; }
 
 /* ---------- Aucun produit ---------- */
@@ -136,7 +136,7 @@
   background: var(--ardoise);
   color: var(--blanc);
   font-weight: 700;
-  outline: 1.5px dashed rgba(247, 248, 242, .5);
+  outline: 1.5px dashed rgb(var(--blanc-rgb) / .5);
   outline-offset: -6px;
   transition: background-color .2s var(--ease);
 }

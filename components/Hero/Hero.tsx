@@ -118,7 +118,7 @@ export default async function Hero() {
 
           {/* Étiquette kraft du prochain marché */}
           {nextMarket && (
-            <Link href="/marches" className={styles.tag}>
+            <Link href="/evenements" className={styles.tag}>
               <svg className={styles.string} viewBox="0 0 60 70" aria-hidden="true">
                 <path d="M58 2 C 40 20, 50 40, 22 62" />
               </svg>

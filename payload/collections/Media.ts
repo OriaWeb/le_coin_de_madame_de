@@ -9,6 +9,7 @@ export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Photo", plural: "Mes photos" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     group: "Réglages",
     description: "Toutes les photos envoyées. Le plus simple est de les ajouter directement depuis une création.",
   },

@@ -1,3 +1,5 @@
+import { CoverCell as CoverCell_7435ea2071e0bc1c9f0913b10699fe2b } from '../../../payload/admin/ProductCells'
+import { StockCell as StockCell_7435ea2071e0bc1c9f0913b10699fe2b } from '../../../payload/admin/ProductCells'
 import { FabricRowLabel as FabricRowLabel_ef8c467efe28c1a91bda037db2ff5176 } from '../../../payload/admin/FabricRowLabel'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -32,6 +34,8 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/payload/admin/ProductCells#CoverCell": CoverCell_7435ea2071e0bc1c9f0913b10699fe2b,
+  "/payload/admin/ProductCells#StockCell": StockCell_7435ea2071e0bc1c9f0913b10699fe2b,
   "/payload/admin/FabricRowLabel#FabricRowLabel": FabricRowLabel_ef8c467efe28c1a91bda037db2ff5176,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,

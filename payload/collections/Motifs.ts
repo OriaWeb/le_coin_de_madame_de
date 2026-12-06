@@ -6,6 +6,7 @@ export const Motifs: CollectionConfig = {
   slug: "motifs",
   labels: { singular: "Motif", plural: "Motifs" },
   admin: {
+    hideAPIURL: true, // onglet « API » inutile pour la créatrice
     useAsTitle: "name",
     defaultColumns: ["image", "name", "active"],
     group: "Personnalisation",

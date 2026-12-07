@@ -267,7 +267,7 @@ h1, h2, h3,
 .mdd-pill {
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: .75rem;
+  font-size: .87rem;
   font-weight: 700;
 }
 .mdd-pill--ok { background: var(--poudre); color: var(--ardoise); }
@@ -339,7 +339,7 @@ h1, h2, h3,
 }
 .upload-field-card--size-small .upload-relationship-details__filename,
 .upload-field-card--size-small .upload-relationship-details__filename a {
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   color: var(--mdd-help-text);
 }
 
@@ -369,3 +369,6 @@ h1, h2, h3,
     padding-block: 8px 12px;
   }
 }
+
+/* Étiquettes des listes multiples (thèmes…) : 13 px minimum */
+.relationship--multi-value-label__text { font-size: 0.87rem; }

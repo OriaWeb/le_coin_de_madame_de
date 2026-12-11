@@ -1,0 +1,14 @@
+# Fins de ligne : LF partout dans le dépôt et dans les copies de travail,
+# quel que soit le poste (Windows ou Mac). Évite les avertissements CRLF au commit.
+* text=auto eol=lf
+
+# Fichiers binaires : jamais convertis
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.db binary

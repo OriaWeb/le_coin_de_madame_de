@@ -211,53 +211,81 @@ h1, h2, h3,
 .mdd-view-site:hover { text-decoration: underline dashed; text-underline-offset: 4px; }
 
 /* ---------- Accueil de l'atelier ---------- */
-.mdd-welcome { margin-bottom: 40px; }
-.mdd-welcome__title { margin: 0 0 4px; font-size: 2.2rem; }
-.mdd-welcome__lead { margin: 0 0 24px; font-size: 1.1rem; color: var(--mdd-soft-text); }
-
-.mdd-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-.mdd-card {
-  position: relative;
+.mdd-welcome { max-width: 760px; margin-bottom: 40px; }
+.mdd-welcome__head {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 24px 22px;
-  background: var(--mdd-card-bg);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+.mdd-welcome__title { margin: 0 0 4px; font-size: 2.2rem; }
+.mdd-welcome__lead { margin: 0; font-size: 1.1rem; color: var(--mdd-soft-text); }
+.mdd-welcome__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--mdd-accent-bg);
+  color: var(--mdd-accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mdd-welcome__add:hover { outline: 1.5px dashed var(--mdd-accent-bg); outline-offset: 3px; }
+
+/* À faire : une liste calme, une ligne = une chose à regarder */
+.mdd-todo__title { margin: 0 0 10px; font-size: 1.25rem; }
+.mdd-todo__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-radius: 14px;
+  background: var(--mdd-card-bg);
+  box-shadow: var(--mdd-shadow);
+  overflow: hidden;
+}
+.mdd-todo__list li + li { border-top: 1px dashed var(--mdd-stitch); }
+.mdd-todo__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 12px 20px;
   color: var(--mdd-card-text);
   text-decoration: none;
-  box-shadow: var(--mdd-shadow);
 }
-.mdd-card::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1.5px dashed var(--mdd-stitch);
-  border-radius: 10px;
-  opacity: 0;
-  transition: opacity .25s ease;
-  pointer-events: none;
+.mdd-todo__item:hover,
+.mdd-todo__item:focus-visible { background: var(--theme-elevation-50); }
+.mdd-todo__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--theme-elevation-100);
+  color: var(--mdd-card-soft);
 }
-.mdd-card:hover::after { opacity: 1; }
-.mdd-card__emoji { font-size: 1.6rem; line-height: 1; color: var(--mdd-card-soft); }
-.mdd-card__title { font-family: "Lora", Georgia, serif; font-size: 1.35rem; font-weight: 600; }
-.mdd-card__text { font-size: .95rem; color: var(--mdd-card-soft); }
-.mdd-card--primary { background: var(--mdd-accent-bg); color: var(--mdd-accent-text); }
-.mdd-card--primary .mdd-card__emoji,
-.mdd-card--primary .mdd-card__text { color: var(--mdd-accent-soft); }
-.mdd-card--primary::after { border-color: color-mix(in srgb, var(--mdd-accent-text) 50%, transparent); }
+.mdd-todo__item--urgent .mdd-todo__icon { background: var(--mdd-accent-bg); color: var(--mdd-accent-text); }
+.mdd-todo__text { flex: 1; }
+.mdd-todo__go { color: var(--mdd-card-soft); transition: transform .2s ease; }
+.mdd-todo__item:hover .mdd-todo__go { transform: translateX(3px); }
 
-.mdd-welcome__site {
-  display: inline-block;
-  margin-top: 20px;
+.mdd-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+.mdd-shortcuts a {
   font-weight: 700;
   color: var(--mdd-soft-text);
   text-decoration: none;
 }
+.mdd-shortcuts a:hover { text-decoration: underline dashed; text-underline-offset: 4px; }
 
 /* Pour la créatrice : on cache les blocs techniques du tableau de bord par défaut */
 .dashboard:has(.mdd-welcome--creatrice) .collections { display: none; }
@@ -372,3 +400,35 @@ h1, h2, h3,
 
 /* Étiquettes des listes multiples (thèmes…) : 13 px minimum */
 .relationship--multi-value-label__text { font-size: 0.87rem; }
+
+/* Fiche création, onglet Broderie : rappel des réglages par défaut */
+.mdd-note {
+  margin: 0 0 var(--base);
+  padding: 12px 16px;
+  border: 1.5px dashed var(--mdd-stitch);
+  border-radius: 8px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+}
+.mdd-note a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+/* Écran moyen ou téléphone : quand deux champs côte à côte passent l'un sous l'autre,
+   Payload supprime l'écart entre eux. On le remet. */
+@media (max-width: 1024px) {
+  .field-type.row .row__fields > * + * { margin-top: calc(var(--base) * 0.8); }
+}
+
+/* Téléphone : les onglets de la fiche passent à la ligne au lieu de sortir de l'écran */
+@media (max-width: 768px) {
+  .tabs-field__tabs { flex-wrap: wrap; row-gap: 4px; }
+}
+
+/* Fil d'Ariane trop long sur téléphone : il se coupe au lieu de pousser l'avatar hors de l'écran */
+.app-header__step-nav-wrapper { min-width: 0; overflow: hidden; }
+.app-header__step-nav-wrapper .step-nav { min-width: 0; }
+.app-header__step-nav-wrapper .step-nav > :last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

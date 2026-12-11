@@ -107,8 +107,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    broderie: Broderie;
+  };
+  globalsSelect: {
+    broderie: BroderieSelect<false> | BroderieSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -156,6 +160,24 @@ export interface Product {
    */
   themes?: (number | Theme)[] | null;
   /**
+   * L'histoire de la pièce, comment elle est faite, à qui l'offrir…
+   */
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
    * Un même modèle peut exister en plusieurs tissus, chacun avec son stock. Quand le stock arrive à 0, le tissu reste visible sur le site avec la mention « épuisé, peut revenir ».
    */
   fabrics: {
@@ -175,11 +197,12 @@ export interface Product {
     available?: boolean | null;
     id?: string | null;
   }[];
-  /**
-   * Le client peut ajouter une broderie à l'achat : un motif, une écriture, ou les deux. Motifs, écritures et couleurs se gèrent dans « Personnalisation ».
-   */
   personalization?: {
     enabled?: boolean | null;
+    /**
+     * Sinon, ce sont les réglages de la page « Broderie par défaut » qui s'appliquent.
+     */
+    custom?: boolean | null;
     /**
      * Le client choisit un motif prédéfini.
      */
@@ -199,28 +222,10 @@ export interface Product {
      */
     fonts?: (number | Font)[] | null;
     /**
-     * Pour le motif comme pour l'écriture. Laissez vide pour proposer toutes les couleurs actives.
+     * Laissez vide pour proposer toutes les couleurs actives.
      */
     colors?: (number | ThreadColor)[] | null;
   };
-  /**
-   * L'histoire de la pièce, comment elle est faite, à qui l'offrir…
-   */
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   dimensions?: string | null;
   care?: string | null;
   /**
@@ -571,6 +576,7 @@ export interface ProductsSelect<T extends boolean = true> {
   price?: T;
   category?: T;
   themes?: T;
+  description?: T;
   fabrics?:
     | T
     | {
@@ -585,6 +591,7 @@ export interface ProductsSelect<T extends boolean = true> {
     | T
     | {
         enabled?: T;
+        custom?: T;
         allowMotif?: T;
         allowText?: T;
         motifs?: T;
@@ -593,7 +600,6 @@ export interface ProductsSelect<T extends boolean = true> {
         fonts?: T;
         colors?: T;
       };
-  description?: T;
   dimensions?: T;
   care?: T;
   interests?: T;
@@ -798,6 +804,55 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Ce que le client peut choisir quand une création propose la broderie. Réglé une fois ici, valable pour toutes les créations.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "broderie".
+ */
+export interface Broderie {
+  id: number;
+  /**
+   * Le client choisit un motif prédéfini.
+   */
+  allowMotif?: boolean | null;
+  /**
+   * Le client écrit le texte de son choix.
+   */
+  allowText?: boolean | null;
+  /**
+   * Laissez vide pour proposer tous les motifs actifs.
+   */
+  motifs?: (number | Motif)[] | null;
+  textLabel?: string | null;
+  maxLength?: number | null;
+  /**
+   * Laissez vide pour proposer toutes les écritures actives.
+   */
+  fonts?: (number | Font)[] | null;
+  /**
+   * Laissez vide pour proposer toutes les couleurs actives.
+   */
+  colors?: (number | ThreadColor)[] | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "broderie_select".
+ */
+export interface BroderieSelect<T extends boolean = true> {
+  allowMotif?: T;
+  allowText?: T;
+  motifs?: T;
+  textLabel?: T;
+  maxLength?: T;
+  fonts?: T;
+  colors?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

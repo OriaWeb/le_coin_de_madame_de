@@ -7,6 +7,7 @@ import { fr } from "@payloadcms/translations/languages/fr";
 import sharp from "sharp";
 
 import { Users } from "./payload/collections/Users.ts";
+import { EmbroideryDefaults } from "./payload/globals/EmbroideryDefaults.ts";
 import { Media } from "./payload/collections/Media.ts";
 import { Categories } from "./payload/collections/Categories.ts";
 import { Products } from "./payload/collections/Products.ts";
@@ -65,6 +66,7 @@ export default buildConfig({
     },
   },
   collections: [Products, Markets, Interests, Motifs, Fonts, ThreadColors, Categories, Themes, Media, Users],
+  globals: [EmbroideryDefaults],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },

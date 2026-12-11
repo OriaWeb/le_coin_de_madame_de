@@ -111,11 +111,18 @@ function toView(p: Product): ProductView {
   };
 }
 
-/** Motifs, écritures et couleurs proposés : ceux choisis sur la fiche, sinon tous les actifs */
+/**
+ * Broderie proposée : les réglages de la fiche si la créatrice l'a personnalisée,
+ * sinon ceux de la page « Broderie par défaut ». Motifs, écritures et couleurs
+ * non choisis = tous les actifs.
+ */
 async function loadPersonalization(p: Product): Promise<Personalization | null> {
-  const perso = p.personalization;
-  if (!perso?.enabled) return null;
+  if (!p.personalization?.enabled) return null;
   const payload = await getPayloadClient();
+  const perso = p.personalization.custom
+    ? p.personalization
+    : await payload.findGlobal({ slug: "broderie", depth: 2 }).catch(() => null);
+  if (!perso) return null;
   const allowMotif = perso.allowMotif !== false;
   const allowText = perso.allowText !== false;
   if (!allowMotif && !allowText) return null;
